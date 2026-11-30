@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DAYORA | Daily Goals</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #f5f5ed;
+            color: #405747;
+            font-family: Arial, sans-serif;
+        }
+
+        .goals-container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .hero, .goal-card {
+            background: #fffef8;
+            border: 1px solid #e4e9dc;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #dce9dc, #edf0df);
+        }
+
+        h1, h2 { color: #466653; }
+
+        .goal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .goal-card { margin: 0; }
+
+        .goal-icon { font-size: 30px; }
+
+        .goal-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #66846b;
+            margin: 12px 0;
+        }
+
+        .progress-track {
+            height: 12px;
+            background: #e8ecdf;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #78977b;
+            border-radius: 20px;
+        }
+
+        .progress-text {
+            color: #778477;
+            font-size: 13px;
+        }
+
+        .goal-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #58775e;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-link {
+            float: right;
+            color: #58775e;
+            text-decoration: none;
+        }
+
+        @media (max-width: 650px) {
+            .goal-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="goals-container">
+
+    <p>
+        <strong>🌿 DAYORA</strong>
+        <a class="back-link" href="/dashboard">← Dashboard</a>
+    </p>
+
+    {% set water_percent = [100, (water_intake * 100 / water_goal)|int]|min %}
+    {% set calories = nutrition['calories'] or 0 %}
+    {% set calorie_percent = [100, (calories * 100 / calorie_goal)|int]|min %}
+    {% set exercise_percent = [100, (exercise_minutes * 100 / exercise_goal)|int]|min %}
+    {% set sleep_percent = [100, (sleep_minutes * 100 / sleep_goal)|int]|min %}
+
+    <section class="hero">
+        <p>SMALL STEPS • BIG CHANGES</p>
+        <h1>Your Daily Goals ✨</h1>
+        <p>Every little effort counts. Track your progress and celebrate your consistency.</p>
+        <p><strong>{{ today }}</strong></p>
+    </section>
+
+    <div class="goal-grid">
+
+        <section class="goal-card">
+            <div class="goal-icon">💧</div>
+            <h2>Water Intake</h2>
+            <div class="goal-number">{{ water_intake }} ml</div>
+            <p>Daily target: {{ water_goal }} ml</p>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: {{ water_percent }}%;"></div>
+            </div>
+            <p class="progress-text">{{ water_percent }}% of your water goal</p>
+            {% if water_intake >= water_goal %}
+                <p>Goal reached! Great job 💚</p>
+            {% endif %}
+            <a class="goal-link" href="/water">Track Water →</a>
+        </section>
+
+        <section class="goal-card">
+            <div class="goal-icon">🥗</div>
+            <h2>Nutrition</h2>
+            <div class="goal-number">{{ calories|int }} kcal</div>
+            <p>Daily calorie target: {{ calorie_goal|int }} kcal</p>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: {{ calorie_percent }}%;"></div>
+            </div>
+            <p class="progress-text">{{ calorie_percent }}% of your calorie target consumed</p>
+            <a class="goal-link" href="/food">Track Nutrition →</a>
+        </section>
+
+        <section class="goal-card">
+            <div class="goal-icon">🏃</div>
+            <h2>Exercise</h2>
+            <div class="goal-number">{{ exercise_minutes }} min</div>
+            <p>Daily target: {{ exercise_goal }} minutes</p>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: {{ exercise_percent }}%;"></div>
+            </div>
+            <p class="progress-text">{{ exercise_percent }}% of your exercise goal</p>
+            {% if exercise_minutes >= exercise_goal %}
+                <p>Goal reached! Keep moving 💚</p>
+            {% endif %}
+            <a class="goal-link" href="/exercise">Track Exercise →</a>
+        </section>
+
+        <section class="goal-card">
+            <div class="goal-icon">🌙</div>
+            <h2>Sleep</h2>
+            <div class="goal-number">
+                {{ sleep_minutes // 60 }}h {{ sleep_minutes % 60 }}m
+            </div>
+            <p>
+                Daily target:
+                {{ sleep_goal // 60 }}h {{ sleep_goal % 60 }}m
+            </p>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: {{ sleep_percent }}%;"></div>
+            </div>
+            <p class="progress-text">{{ sleep_percent }}% of your sleep goal</p>
+            {% if sleep_minutes >= sleep_goal %}
+                <p>Sleep goal reached! 🌙</p>
+            {% endif %}
+            <a class="goal-link" href="/sleep">Track Sleep →</a>
+        </section>
+
+    </div>
+
+</div>
+    <script src="/static/back-button.js"></script>
+</body>
+</html>

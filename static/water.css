@@ -1,0 +1,379 @@
+
+/* DAYORA WATER TRACKER — AQUA & SAGE THEME */
+
+body.water-page {
+    display: block;
+    min-height: 100vh;
+    padding: 0;
+    background: #f2f6ef;
+    color: #294536;
+    font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.water-page * {
+    box-sizing: border-box;
+}
+
+.water-container {
+    width: min(760px, 92%);
+    margin: auto;
+    padding: 25px 0 35px;
+    text-align: left;
+}
+
+.water-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.water-brand {
+    color: #315d45;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.water-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 30px 35px;
+    border-radius: 28px;
+    background: linear-gradient(120deg, #dcebe5, #e9f2ec);
+    border: 1px solid #d4e5dd;
+}
+
+.water-eyebrow {
+    color: #719487;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0 0 10px;
+}
+
+.water-page h1 {
+    font-size: clamp(30px, 5vw, 42px);
+    color: #294b38;
+    margin: 10px 0;
+}
+
+.water-page h1 span {
+    color: #5d9d9b;
+}
+
+.water-description {
+    color: #647d73;
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 430px;
+}
+
+.water-art {
+    width: 140px;
+    height: 140px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #f7fbf5;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.water-glass {
+    font-size: 73px;
+}
+
+.water-drop {
+    position: absolute;
+    right: -5px;
+    bottom: 8px;
+    font-size: 34px;
+}
+
+.water-star {
+    position: absolute;
+    top: 7px;
+    right: 12px;
+    color: #85aaa0;
+    font-size: 30px;
+}
+
+.hydration-card {
+    margin-top: 25px;
+    padding: 30px;
+    border-radius: 27px;
+    background: #fffefa;
+    border: 1px solid #e1e9df;
+    box-shadow: 0 9px 27px #3d655015;
+    text-align: center;
+}
+
+.hydration-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+}
+
+.hydration-heading h2 {
+    color: #315d45;
+    font-size: 21px;
+    margin: 0;
+}
+
+.hydration-icon {
+    font-size: 36px;
+}
+
+.intake-number {
+    color: #4d9692;
+    font-size: clamp(42px, 8vw, 58px);
+    font-weight: 800;
+    margin-top: 25px;
+    letter-spacing: -2px;
+}
+
+.intake-number span {
+    font-size: 21px;
+    letter-spacing: 0;
+    font-weight: 600;
+}
+
+.goal-label {
+    color: #829287;
+    font-size: 14px;
+    margin: 5px 0 20px;
+}
+
+.water-progress {
+    width: 100%;
+    height: 17px;
+    background: #e5eee8;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.water-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #a7d9ca, #5b9e9b);
+    border-radius: 30px;
+    transition: width 0.5s ease;
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #98a69b;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.progress-labels strong {
+    color: #5d9285;
+}
+
+.water-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px;
+    margin-top: 23px;
+    background: #eff6ee;
+    border-radius: 15px;
+}
+
+.water-message span {
+    font-size: 22px;
+}
+
+.water-message p {
+    color: #54775e;
+    font-size: 13px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.water-divider {
+    height: 1px;
+    background: #e9eee5;
+    margin: 25px 0;
+}
+
+.add-water-title {
+    color: #315d45;
+    font-size: 19px;
+    margin: 0;
+}
+
+.add-water-description {
+    color: #879486;
+    font-size: 13px;
+    margin: 8px 0 18px;
+}
+
+.water-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 0;
+}
+
+.water-buttons form {
+    flex: 1;
+    max-width: 210px;
+}
+
+.water-buttons button {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 17px 12px;
+    background: #e9f3ed;
+    border: 1px solid #d3e6da;
+    border-radius: 18px;
+    color: #426e56;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+.water-buttons button span {
+    font-size: 28px;
+}
+
+.water-buttons button strong {
+    font-size: 14px;
+}
+
+.water-buttons button:hover {
+    background: #d9ebe0;
+    transform: translateY(-3px);
+}
+
+.reset-button {
+    background: transparent;
+    color: #829486;
+    border: 1px solid #dfe7dd;
+    padding: 11px 19px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    margin-top: 22px;
+    transition: 0.2s;
+}
+
+.reset-button:hover {
+    background: #f3f5ee;
+    color: #a35e5e;
+}
+
+.water-reminder {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 22px;
+    margin-top: 20px;
+    border-radius: 20px;
+    background: #e5eee4;
+    border: 1px solid #d8e5d7;
+}
+
+.water-reminder > span:first-child {
+    font-size: 34px;
+}
+
+.water-reminder h3 {
+    color: #42694d;
+    font-size: 15px;
+    margin: 0 0 5px;
+}
+
+.water-reminder p {
+    color: #778c79;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.reminder-sparkle {
+    margin-left: auto;
+    font-size: 25px;
+}
+
+.water-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.water-history-button,
+.water-back-button {
+    padding: 13px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.water-history-button {
+    color: white;
+    background: #315d45;
+}
+
+.water-back-button {
+    color: #496c53;
+    background: #e5eee4;
+    border: 1px solid #d5e2d3;
+}
+
+.water-history-button:hover,
+.water-back-button:hover {
+    transform: translateY(-2px);
+}
+
+.water-footer {
+    text-align: center;
+    color: #94a18e;
+    font-size: 12px;
+    padding: 10px 0;
+}
+
+@media (max-width: 550px) {
+    .water-welcome {
+        padding: 24px 21px;
+    }
+
+    .water-art {
+        display: none;
+    }
+
+    .hydration-card {
+        padding: 23px 17px;
+    }
+
+    .water-buttons {
+        gap: 9px;
+    }
+
+    .water-buttons button {
+        padding: 14px 8px;
+    }
+
+    .water-reminder {
+        padding: 15px;
+    }
+}
+

@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYORA | Workout History</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f1e8;
+            color: #344b3c;
+        }
+
+        header {
+            background: #344b3c;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #e5e0d2;
+            margin-bottom: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .workout {
+            border: 1px solid #e1e5dc;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 12px;
+        }
+
+        .workout h3 {
+            margin-top: 0;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #e8eee5;
+            font-size: 13px;
+        }
+
+        a {
+            color: #344b3c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>DAYORA</h1>
+    <p>Your Life. Your Rhythm. Your Future.</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>📊 Workout History</h2>
+        <p>Your exercise journey, one day at a time.</p>
+
+        {% if history %}
+            {% for workout in history %}
+                <div class="workout">
+                    <h3>{{ workout['name'] }}</h3>
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ workout['workout_date'] }}
+                    </p>
+
+                    <p>
+                        <strong>Type:</strong>
+                        {{ workout['type'] }}
+                    </p>
+
+                    <p>
+                        <strong>Duration:</strong>
+                        {{ workout['minutes'] }} minutes
+                    </p>
+
+                    {% if workout['completed'] %}
+                        <span class="status">✅ Completed</span>
+                    {% else %}
+                        <span class="status">⏳ Not completed</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No workout history yet. Add your first workout! 🌿</p>
+        {% endif %}
+
+        <a class="back" href="/exercise">← Back to Exercise Planner</a>
+    </div>
+
+</div>
+
+    <script src="/static/back-button.js"></script>
+</body>
+</html>

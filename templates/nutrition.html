@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYORA | Nutrition Tracker</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f4f3eb;
+            color: #344638;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            background: #344e3b;
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            color: #e1eadf;
+        }
+
+        .navigation {
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            color: #344e3b;
+            background: #e4e9dc;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .section h2 {
+            margin-top: 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+        }
+
+        .stat {
+            background: #edf1e8;
+            padding: 20px;
+            border-radius: 14px;
+        }
+
+        .stat h3 {
+            margin: 0 0 10px;
+            font-size: 15px;
+        }
+
+        .stat strong {
+            font-size: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dbd1;
+            border-radius: 9px;
+            font-size: 15px;
+            background: white;
+        }
+
+        button {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+            background: #486b50;
+            color: white;
+        }
+
+        button:hover {
+            background: #344e3b;
+        }
+
+        .delete-btn {
+            background: #a34e45;
+            padding: 8px 12px;
+        }
+
+        .small-btn {
+            padding: 8px 12px;
+            margin-top: 8px;
+        }
+
+        .food-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e8e8e2;
+        }
+
+        .food-item:last-child {
+            border-bottom: none;
+        }
+
+        .food-info p {
+            margin: 6px 0;
+            color: #69766b;
+            font-size: 14px;
+        }
+
+        .food-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .muted {
+            color: #778078;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            margin-top: 18px;
+            width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .food-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>🥗 Nutrition Tracker</h1>
+        <p class="subtitle">
+            YOUR LIFE. YOUR RHYTHM. YOUR FUTURE.
+        </p>
+        <p>Understand your food. Track your nutrition. Build healthier habits.</p>
+    </header>
+
+    <nav class="navigation">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/food">Food Explorer</a>
+        <a href="/meal-planner">Meal Planner</a>
+        <a href="/meal-history">Meal History</a>
+        <a href="/water">Water Tracker</a>
+    </nav>
+
+    <!-- DAILY NUTRITION SUMMARY -->
+
+    <section class="section">
+        <h2>📊 Today's Nutrition</h2>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3>🔥 Calories consumed</h3>
+                <strong>{{ "%.0f"|format(totals.calories or 0) }}</strong>
+                <p class="muted">kcal</p>
+                <small>Goal: {{ goals.calories }} kcal</small>
+            </div>
+
+            <div class="stat">
+                <h3>💪 Protein</h3>
+                <strong>{{ "%.1f"|format(totals.protein or 0) }}g</strong>
+                <p class="muted">Consumed</p>
+                <small>Goal: {{ goals.protein }}g</small>
+            </div>
+
+            <div class="stat">
+                <h3>🌾 Carbohydrates</h3>
+                <strong>{{ "%.1f"|format(totals.carbs or 0) }}g</strong>
+                <p class="muted">Consumed</p>
+                <small>Goal: {{ goals.carbs }}g</small>
+            </div>
+
+            <div class="stat">
+                <h3>🥑 Fats</h3>
+                <strong>{{ "%.1f"|format(totals.fats or 0) }}g</strong>
+                <p class="muted">Consumed</p>
+                <small>Goal: {{ goals.fats }}g</small>
+            </div>
+
+        </div>
+
+        <p class="muted">
+            Only meals marked as eaten count towards your consumed nutrition.
+            Values are estimates.
+        </p>
+    </section>
+
+    <!-- ADD FOOD -->
+
+    <section class="section">
+        <h2>➕ Add Food</h2>
+        <p class="muted">Record what you ate or what you plan to eat.</p>
+
+        <form id="foodForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Food name</label>
+                    <input type="text" id="food_name"
+                           placeholder="Example: Poha" required>
+                </div>
+
+                <div>
+                    <label>Meal type</label>
+                    <select id="meal_type" required>
+                        <option value="breakfast">Breakfast</option>
+                        <option value="lunch">Lunch</option>
+                        <option value="snack">Evening Snack</option>
+                        <option value="dinner">Dinner</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Quantity</label>
+                    <input type="text" id="quantity"
+                           placeholder="Example: 1 bowl">
+                </div>
+
+                <div>
+                    <label>Status</label>
+                    <select id="status">
+                        <option value="eaten">Already eaten</option>
+                        <option value="planned">Planned meal</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Calories (kcal)</label>
+                    <input type="number" id="calories"
+                           min="0" max="100000" step="0.1" required>
+                </div>
+
+                <div>
+                    <label>Protein (g)</label>
+                    <input type="number" id="protein"
+                           min="0" max="100000" step="0.1" required>
+                </div>
+
+                <div>
+                    <label>Carbohydrates (g)</label>
+                    <input type="number" id="carbs"
+                           min="0" max="100000" step="0.1" required>
+                </div>
+
+                <div>
+                    <label>Fats (g)</label>
+                    <input type="number" id="fats"
+                           min="0" max="100000" step="0.1" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Save Food 💚
+            </button>
+
+            <p id="foodMessage" class="message"></p>
+
+        </form>
+    </section>
+
+    <!-- EATEN FOOD -->
+
+    <section class="section">
+        <h2>🍽️ Meals Eaten Today</h2>
+
+        {% if eaten_logs %}
+
+            {% for food in eaten_logs %}
+
+            <div class="food-item">
+
+                <div class="food-info">
+                    <strong>{{ food.food_name }}</strong>
+                    <p>
+                        {{ food.meal_type|title }}
+                        {% if food.quantity %} · {{ food.quantity }}{% endif %}
+                    </p>
+                    <p>
+                        {{ food.calories }} kcal ·
+                        Protein {{ food.protein }}g ·
+                        Carbs {{ food.carbs }}g ·
+                        Fat {{ food.fats }}g
+                    </p>
+                </div>
+
+                <div class="food-actions">
+                    <button class="delete-btn"
+                            onclick="deleteFood({{ food.id }})">
+                        Delete
+                    </button>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+            <p class="muted">No food recorded yet. Add your first meal above!</p>
+        {% endif %}
+    </section>
+
+    <!-- PLANNED FOOD -->
+
+    <section class="section">
+        <h2>🗓️ Planned Meals</h2>
+
+        {% if planned_logs %}
+
+            {% for food in planned_logs %}
+
+            <div class="food-item">
+
+                <div class="food-info">
+                    <strong>{{ food.food_name }}</strong>
+                    <p>
+                        {{ food.meal_type|title }}
+                        {% if food.quantity %} · {{ food.quantity }}{% endif %}
+                    </p>
+                    <p>
+                        {{ food.calories }} kcal ·
+                        Protein {{ food.protein }}g ·
+                        Carbs {{ food.carbs }}g ·
+                        Fat {{ food.fats }}g
+                    </p>
+                </div>
+
+                <div class="food-actions">
+                    <button class="small-btn"
+                            onclick="markEaten({{ food.id }})">
+                        Mark as Eaten
+                    </button>
+
+                    <button class="delete-btn"
+                            onclick="deleteFood({{ food.id }})">
+                        Delete
+                    </button>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+            <p class="muted">You don't have any planned meals yet.</p>
+        {% endif %}
+    </section>
+
+    <!-- NUTRITION GOALS -->
+
+    <section class="section">
+        <h2>🎯 Set Your Daily Goals</h2>
+        <p class="muted">
+            These are tracking targets, not personalized medical recommendations.
+        </p>
+
+        <form id="goalsForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Calories (kcal)</label>
+                    <input type="number" id="goal_calories"
+                           min="1" max="10000"
+                           value="{{ goals.calories }}" required>
+                </div>
+
+                <div>
+                    <label>Protein (g)</label>
+                    <input type="number" id="goal_protein"
+                           min="1" max="1000"
+                           value="{{ goals.protein }}" required>
+                </div>
+
+                <div>
+                    <label>Carbohydrates (g)</label>
+                    <input type="number" id="goal_carbs"
+                           min="1" max="2000"
+                           value="{{ goals.carbs }}" required>
+                </div>
+
+                <div>
+                    <label>Fats (g)</label>
+                    <input type="number" id="goal_fats"
+                           min="1" max="1000"
+                           value="{{ goals.fats }}" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Save Nutrition Goals
+            </button>
+
+            <p id="goalMessage" class="message"></p>
+
+        </form>
+    </section>
+
+</div>
+
+
+<script>
+
+// ADD FOOD
+
+document.getElementById("foodForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById("foodMessage");
+
+    const data = {
+        food_name: document.getElementById("food_name").value.trim(),
+        meal_type: document.getElementById("meal_type").value,
+        quantity: document.getElementById("quantity").value.trim(),
+        status: document.getElementById("status").value,
+        calories: document.getElementById("calories").value,
+        protein: document.getElementById("protein").value,
+        carbs: document.getElementById("carbs").value,
+        fats: document.getElementById("fats").value
+    };
+
+    try {
+
+        const response = await fetch("/api/add-food", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.textContent = result.error || "Could not save food.";
+            return;
+        }
+
+        message.textContent = "Food saved successfully! 💚";
+
+        this.reset();
+
+        window.location.reload();
+
+    } catch (error) {
+
+        message.textContent = "Something went wrong. Please try again.";
+
+    }
+
+});
+
+
+// MARK PLANNED FOOD AS EATEN
+
+async function markEaten(foodId) {
+
+    const response = await fetch(`/api/food-logs/${foodId}/status`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            status: "eaten"
+        })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        alert(result.error || "Could not update food.");
+        return;
+    }
+
+    window.location.reload();
+}
+
+
+// DELETE FOOD
+
+async function deleteFood(foodId) {
+
+    if (!confirm("Are you sure you want to delete this food record?")) {
+        return;
+    }
+
+    const response = await fetch(`/api/food-logs/${foodId}`, {
+        method: "DELETE"
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        alert(result.error || "Could not delete food.");
+        return;
+    }
+
+    window.location.reload();
+}
+
+
+// SAVE NUTRITION GOALS
+
+document.getElementById("goalsForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById("goalMessage");
+
+    const data = {
+        calories: document.getElementById("goal_calories").value,
+        protein: document.getElementById("goal_protein").value,
+        carbs: document.getElementById("goal_carbs").value,
+        fats: document.getElementById("goal_fats").value
+    };
+
+    try {
+
+        const response = await fetch("/api/nutrition-goals", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.textContent = result.error || "Could not save goals.";
+            return;
+        }
+
+        message.textContent = "Your nutrition goals have been saved! 💚";
+
+        window.location.reload();
+
+    } catch (error) {
+
+        message.textContent = "Something went wrong. Please try again.";
+
+    }
+
+});
+
+</script>
+
+    <script src="/static/back-button.js"></script>
+</body>
+</html>

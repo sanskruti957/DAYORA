@@ -1,0 +1,54 @@
+# Private environment files
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Databases and private user data
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Mac files
+.DS_Store
+
+# Logs and temporary files
+*.log
+
+# Nested private configuration
+**/.env
+**/.env.*
+
+# Local backups
+*_backup*.py
+*_before_*.py
+*_broken*.py
+backups_before_back_button/
+
+# Test database
+test.db
+/DAYORA/
+
+# Old development backups
+*.backup
+*.human-backup
+*_backup.js
+*_before_*.js
+*_before_*.css
+*.backup
+*.human-backup
+*_backup.js
+*_before_*.js
+*_before_*.css
+*_backup.html
+*_before_*.html
+
+# Exclude old development copies
+*backup*
+*_before_*

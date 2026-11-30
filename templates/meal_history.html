@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYORA | Meal History</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #101a16;
+            color: #f4f7f4;
+            padding: 30px 6%;
+        }
+
+        a {
+            color: #9bd5a9;
+            text-decoration: none;
+        }
+
+        h1 {
+            margin: 22px 0 8px;
+        }
+
+        .subtitle {
+            color: #a9b8af;
+            margin-bottom: 25px;
+        }
+
+        .plan-card {
+            background: #1b2b23;
+            border: 1px solid #30483a;
+            border-radius: 15px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .plan-card h2 {
+            color: #a5ddaf;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .details {
+            color: #c5d2c9;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .view-btn, .delete-btn {
+            padding: 11px 17px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .view-btn {
+            background: #75bd87;
+            color: #102017;
+        }
+
+        .delete-btn {
+            background: #713d3d;
+            color: white;
+        }
+
+        .empty {
+            background: #1b2b23;
+            padding: 30px;
+            border-radius: 14px;
+            color: #b7c7bc;
+            text-align: center;
+        }
+
+        form {
+            display: inline;
+        }
+    </style>
+</head>
+
+<body>
+
+<a href="/meal-planner">← Back to Meal Planner</a>
+
+<h1>My Meal History 📚</h1>
+
+<p class="subtitle">
+    Your previously saved DAYORA meal plans.
+</p>
+
+{% if plans %}
+
+    {% for plan in plans %}
+
+    <div class="plan-card">
+
+        <h2>🍽️ Meal Plan #{{ plan.id }}</h2>
+
+        <div class="details">
+            <p><strong>Diet:</strong> {{ plan.diet|title }}</p>
+            <p><strong>Goal:</strong> {{ plan.goal|title }}</p>
+            <p><strong>Current Weight:</strong> {{ plan.weight }} kg</p>
+
+            {% if plan.target %}
+            <p><strong>Target Weight:</strong> {{ plan.target }} kg</p>
+            {% endif %}
+
+            <p><strong>Food Allergies:</strong> {{ plan.allergy or 'Not specified' }}</p>
+            <p><strong>Created:</strong> {{ plan.created_at }}</p>
+        </div>
+
+        <div class="actions">
+
+            <a class="view-btn"
+               href="/meal-history/{{ plan.id }}">
+                View Meal Plan
+            </a>
+
+            <form method="POST"
+                  action="/delete-meal-plan/{{ plan.id }}"
+                  onsubmit="return confirm('Are you sure you want to delete this meal plan?');">
+
+                <button class="delete-btn" type="submit">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="empty">
+        <h2>No saved meal plans yet 💚</h2>
+        <p>Generate and save your first meal plan to see it here.</p>
+    </div>
+
+{% endif %}
+
+    <script src="/static/back-button.js"></script>
+</body>
+</html>

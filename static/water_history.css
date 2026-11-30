@@ -1,0 +1,274 @@
+
+.water-history-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 45px 20px;
+    box-sizing: border-box;
+    background: #f4f5e9;
+    color: #344b3b;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.water-history-container {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.water-history-header {
+    margin-bottom: 32px;
+}
+
+.water-history-tagline {
+    color: #82927b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+}
+
+.water-history-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    animation: waterFloat 3s ease-in-out infinite;
+}
+
+.water-history-header h1 {
+    color: #344b3b;
+    font-size: clamp(32px, 6vw, 46px);
+    margin: 0;
+    font-weight: 750;
+}
+
+.water-history-header h1 span {
+    color: #83a994;
+}
+
+.water-history-description {
+    color: #879184;
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+.water-history-card {
+    position: relative;
+    background: #fffef8;
+    border: 1px solid #e5e9dc;
+    border-radius: 28px;
+    padding: 30px;
+    text-align: left;
+    box-shadow: 0 15px 40px rgba(75, 99, 74, 0.09);
+}
+
+.history-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.history-eyebrow {
+    color: #93a28b;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 2px;
+    margin: 0 0 7px;
+}
+
+.history-card-heading h2 {
+    color: #3c5544;
+    font-size: 25px;
+    margin: 0;
+}
+
+.history-heading-icon {
+    background: #eaf2e9;
+    border-radius: 17px;
+    padding: 13px;
+    font-size: 25px;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f4f7ef;
+    border: 1px solid #e9eee3;
+    border-radius: 17px;
+    padding: 17px 19px;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.history-item:hover {
+    transform: translateY(-3px);
+    background: #edf4eb;
+}
+
+.history-item-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.history-drop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    background: #e1efed;
+    border-radius: 14px;
+    font-size: 21px;
+}
+
+.history-item strong {
+    display: block;
+    color: #425b48;
+    font-size: 15px;
+}
+
+.history-item small {
+    display: block;
+    color: #929d8d;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.history-amount {
+    color: #5d927f;
+    font-size: 19px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.history-amount small {
+    display: inline;
+    color: #91a397;
+    font-size: 12px;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.empty-history-icon {
+    font-size: 54px;
+    margin-bottom: 12px;
+}
+
+.empty-history h3 {
+    color: #49634e;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.empty-history p {
+    color: #899487;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.history-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 15px 25px;
+    background: #6f927b;
+    color: white;
+    text-decoration: none;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 650;
+    box-shadow: 0 8px 18px rgba(83, 119, 91, 0.17);
+    transition: all 0.2s ease;
+}
+
+.history-back-button:hover {
+    background: #557c63;
+    transform: translateY(-3px);
+}
+
+.history-back-button span {
+    font-size: 19px;
+}
+
+.water-history-footer {
+    color: #9aa590;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+.water-history-sticker {
+    position: absolute;
+    font-size: 30px;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: waterFloat 4s ease-in-out infinite;
+}
+
+.sticker-one {
+    top: 160px;
+    left: -45px;
+}
+
+.sticker-two {
+    top: 310px;
+    right: -40px;
+    animation-delay: 1s;
+}
+
+.sticker-three {
+    bottom: 100px;
+    left: -35px;
+    animation-delay: 2s;
+}
+
+@keyframes waterFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@media (max-width: 600px) {
+    .water-history-page {
+        padding: 30px 15px;
+    }
+
+    .water-history-card {
+        padding: 21px 16px;
+        border-radius: 22px;
+    }
+
+    .history-item {
+        padding: 14px 12px;
+    }
+
+    .history-item strong {
+        font-size: 13px;
+    }
+
+    .history-amount {
+        font-size: 16px;
+    }
+
+    .water-history-sticker {
+        display: none;
+    }
+}
+

@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAYORA | Meal Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='meal_planner.css') }}?v=2">
+</head>
+
+<body class="meal-planner-page">
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">DAYORA</div>
+        <div class="brand-sub">YOUR LIFE. YOUR RHYTHM.</div>
+
+        <div class="nav-label">YOUR SPACE</div>
+
+        <nav class="nav-links">
+            <a class="nav-link" href="/dashboard">⌂ Dashboard</a>
+            <a class="nav-link" href="/profile">♙ My Profile</a>
+            <a class="nav-link" href="/food">♧ Food Explorer</a>
+            <a class="nav-link active" href="/meal-planner">✧ Meal Studio</a>
+            <a class="nav-link" href="/meal-history">◷ Meal History</a>
+            <a class="nav-link" href="/nutrition">🥗 Nutrition Tracker</a>
+            <a class="nav-link" href="/water">♧ Water Tracker</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <strong>Small steps matter 🌱</strong>
+            <p>Build healthy habits, one meal and one day at a time.</p>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div class="breadcrumb">Your Space / <strong>Meal Studio</strong></div>
+
+            <div class="profile-chip">
+                <div class="avatar">D</div>
+                <span>My Wellness Space</span>
+            </div>
+        </div>
+
+        <section class="hero">
+
+            <div>
+                <div class="eyebrow">YOUR PERSONAL FOOD SPACE</div>
+
+                <h1>Eat well.<br>Feel better. Live brighter.</h1>
+
+                <p>
+                    Your everyday nutrition companion.
+                    Create a meal routine that works with your lifestyle.
+                </p>
+            </div>
+
+            <div class="hero-art">🥑</div>
+
+        </section>
+
+        <div class="content-grid">
+
+            <section class="card">
+
+                <div class="card-heading">
+                    <h2>Create your meal plan</h2>
+                    <span class="pill">AI powered ✨</span>
+                </div>
+
+                <p class="card-description">
+                    Share your preferences and let DAYORA create
+                    a personalized daily meal suggestion.
+                </p>
+
+                <form id="mealForm">
+
+                    <div class="field">
+                        <label for="diet">Your food preference</label>
+                        <select id="diet" required>
+                            <option value="vegetarian">Vegetarian 🌱</option>
+                            <option value="non-vegetarian">Non-Vegetarian 🍗</option>
+                            <option value="vegan">Vegan 🥬</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="goal">Your wellness goal</label>
+                        <select id="goal" required>
+                            <option value="weight loss">Weight Loss</option>
+                            <option value="weight maintenance">Weight Maintenance</option>
+                            <option value="healthy lifestyle">Healthy Lifestyle</option>
+                            <option value="muscle gain">Muscle Gain</option>
+                        </select>
+                    </div>
+
+                    <div class="two-fields">
+
+                        <div class="field">
+                            <label for="weight">Current weight (kg)</label>
+                            <input type="number" id="weight"
+                                   min="1" max="500" step="0.1"
+                                   placeholder="e.g. 65" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="target">Target weight (kg)</label>
+                            <input type="number" id="target"
+                                   min="1" max="500" step="0.1"
+                                   placeholder="e.g. 58">
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+                        <label for="allergy">Allergies or food restrictions</label>
+                        <input type="text" id="allergy"
+                               placeholder="e.g. Peanuts, lactose...">
+                    </div>
+
+                    <button type="submit" class="primary-btn"
+                            id="generateButton">
+                        ✨ Generate My Meal Plan
+                    </button>
+
+                    <p class="status" id="status" role="status"></p>
+
+                </form>
+
+            </section>
+
+            <aside>
+
+                <div class="tip-card">
+                    <div class="tip-icon">🌿</div>
+                    <h3>Wellness begins on your plate.</h3>
+                    <p>
+                        A balanced routine is about nourishment,
+                        consistency and enjoying the food you love.
+                    </p>
+                </div>
+
+                <div class="mini-card">
+
+                    <h3>Your meal plan includes</h3>
+
+                    <div class="mini-row">
+                        <span>☀️ Breakfast</span>
+                        <strong>Morning</strong>
+                    </div>
+
+                    <div class="mini-row">
+                        <span>🥗 Lunch</span>
+                        <strong>Afternoon</strong>
+                    </div>
+
+                    <div class="mini-row">
+                        <span>🍎 Evening snack</span>
+                        <strong>Evening</strong>
+                    </div>
+
+                    <div class="mini-row">
+                        <span>🌙 Dinner</span>
+                        <strong>Night</strong>
+                    </div>
+
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">💧</div>
+                    <h3>Don't forget hydration!</h3>
+                    <p>
+                        Water is an important part of your daily
+                        wellness routine. Visit your Water Tracker
+                        to record your intake.
+                    </p>
+
+                    <a href="/water"
+                       style="display:inline-block;margin-top:14px;
+                       color:#526c53;font-size:12px;font-weight:bold;">
+                        Open Water Tracker →
+                    </a>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">🥗</div>
+                    <h3>Track your nutrition</h3>
+                    <p>
+                        Keep track of your meals, calories and nutrients
+                        in one place.
+                    </p>
+
+                    <a href="/nutrition"
+                       style="display:inline-block;margin-top:14px;
+                       color:#526c53;font-size:12px;font-weight:bold;">
+                        Open Nutrition Tracker →
+                    </a>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <!-- GENERATED RESULT -->
+
+        <section class="card" id="resultSection">
+
+            <div class="result-heading">
+
+                <div>
+                    <div class="eyebrow">MADE FOR YOUR ROUTINE</div>
+                    <h2>Your daily meal plan 🌿</h2>
+                </div>
+
+                <span class="pill">Your DAYORA plan</span>
+
+            </div>
+
+            <div id="mealAnswer"></div>
+
+            <div class="save-area">
+                <button type="button" class="primary-btn" id="saveButton">
+                    ♡ Save This Meal Plan
+                </button>
+            </div>
+
+            <p class="status" id="saveStatus" role="status"></p>
+
+            <p class="result-note">
+                Nutrition values are estimates. These suggestions
+                are general wellness guidance and are not a substitute
+                for personalized medical or dietetic advice.
+            </p>
+
+            <!-- ADD TO NUTRITION TRACKER -->
+
+            <div style="margin-top:28px;padding-top:25px;border-top:1px solid #e5e8dd;">
+
+                <div class="eyebrow">YOUR NUTRITION JOURNAL</div>
+
+                <h2>Add a meal to your tracker 🍽️</h2>
+
+                <p class="card-description">
+                    Choose a meal from your plan and enter its estimated nutrition.
+                    It will be saved as planned until you mark it as eaten.
+                </p>
+
+                <form id="plannerFoodForm">
+
+                    <div class="field">
+                        <label for="plannerFoodName">Food name</label>
+                        <input type="text" id="plannerFoodName"
+                               placeholder="e.g. Vegetable Poha" required>
+                    </div>
+
+                    <div class="two-fields">
+
+                        <div class="field">
+                            <label for="plannerMealType">Meal type</label>
+                            <select id="plannerMealType" required>
+                                <option value="breakfast">Breakfast</option>
+                                <option value="lunch">Lunch</option>
+                                <option value="snack">Evening Snack</option>
+                                <option value="dinner">Dinner</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="plannerQuantity">Quantity</label>
+                            <input type="text" id="plannerQuantity"
+                                   placeholder="e.g. 1 bowl">
+                        </div>
+
+                    </div>
+
+                    <div class="two-fields">
+
+                        <div class="field">
+                            <label for="plannerCalories">Calories (kcal)</label>
+                            <input type="number" id="plannerCalories"
+                                   min="0" max="100000" step="0.1" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="plannerProtein">Protein (g)</label>
+                            <input type="number" id="plannerProtein"
+                                   min="0" max="100000" step="0.1" required>
+                        </div>
+
+                    </div>
+
+                    <div class="two-fields">
+
+                        <div class="field">
+                            <label for="plannerCarbs">Carbs (g)</label>
+                            <input type="number" id="plannerCarbs"
+                                   min="0" max="100000" step="0.1" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="plannerFats">Fats (g)</label>
+                            <input type="number" id="plannerFats"
+                                   min="0" max="100000" step="0.1" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn"
+                            id="addPlannerFoodButton">
+                        + Add to Nutrition Tracker
+                    </button>
+
+                    <p class="status" id="plannerFoodStatus" role="status"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            DAYORA · YOUR LIFE. YOUR RHYTHM. YOUR FUTURE.
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+let generatedAnswer = "";
+
+const mealForm = document.getElementById("mealForm");
+const generateButton = document.getElementById("generateButton");
+const saveButton = document.getElementById("saveButton");
+
+// GENERATE MEAL PLAN
+
+mealForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    generatedAnswer = "";
+
+    document.getElementById("resultSection").style.display = "none";
+    document.getElementById("saveStatus").textContent = "";
+
+    generateButton.disabled = true;
+    generateButton.textContent = "Creating your meal plan...";
+
+    document.getElementById("status").textContent =
+        "DAYORA is preparing your personalized suggestions. Please wait 🌿";
+
+    const details = {
+        diet: document.getElementById("diet").value,
+        goal: document.getElementById("goal").value,
+        weight: document.getElementById("weight").value,
+        target: document.getElementById("target").value,
+        allergy: document.getElementById("allergy").value
+    };
+
+    try {
+
+        const response = await fetch("/api/generate-meal-plan", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(details)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to generate meal plan.");
+        }
+
+        generatedAnswer = data.answer;
+
+        document.getElementById("mealAnswer").textContent =
+            generatedAnswer;
+
+        document.getElementById("resultSection").style.display = "block";
+
+        document.getElementById("status").textContent =
+            "Your meal plan is ready! Enjoy your day 💚";
+
+        document.getElementById("resultSection").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        document.getElementById("status").textContent = error.message;
+
+    } finally {
+
+        generateButton.disabled = false;
+        generateButton.textContent = "✨ Generate My Meal Plan";
+
+    }
+
+});
+
+
+// SAVE MEAL PLAN
+
+saveButton.addEventListener("click", async function() {
+
+    if (!generatedAnswer) {
+        document.getElementById("saveStatus").textContent =
+            "Please generate a meal plan first.";
+        return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    document.getElementById("saveStatus").textContent =
+        "Saving your meal plan...";
+
+    const plan = {
+        diet: document.getElementById("diet").value,
+        goal: document.getElementById("goal").value,
+        weight: document.getElementById("weight").value,
+        target: document.getElementById("target").value,
+        allergy: document.getElementById("allergy").value,
+        answer: generatedAnswer
+    };
+
+    try {
+
+        const response = await fetch("/api/save-meal-plan", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(plan)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to save meal plan.");
+        }
+
+        document.getElementById("saveStatus").textContent =
+            "Your meal plan has been saved successfully! 💚";
+
+        saveButton.textContent = "✓ Saved";
+
+    } catch (error) {
+
+        document.getElementById("saveStatus").textContent =
+            error.message;
+
+        saveButton.textContent = "♡ Save This Meal Plan";
+
+    } finally {
+
+        saveButton.disabled = false;
+
+    }
+
+});
+
+
+// ADD PLANNED MEAL TO NUTRITION TRACKER
+
+const plannerFoodForm = document.getElementById("plannerFoodForm");
+
+plannerFoodForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("addPlannerFoodButton");
+    const status = document.getElementById("plannerFoodStatus");
+
+    button.disabled = true;
+    button.textContent = "Adding meal...";
+    status.textContent = "Saving your planned meal...";
+
+    const food = {
+        food_name: document.getElementById("plannerFoodName").value.trim(),
+        meal_type: document.getElementById("plannerMealType").value,
+        quantity: document.getElementById("plannerQuantity").value.trim(),
+        calories: document.getElementById("plannerCalories").value,
+        protein: document.getElementById("plannerProtein").value,
+        carbs: document.getElementById("plannerCarbs").value,
+        fats: document.getElementById("plannerFats").value,
+        status: "planned",
+        source: "meal_planner"
+    };
+
+    try {
+
+        const response = await fetch("/api/add-food", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(food)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to add meal.");
+        }
+
+        status.textContent =
+            "Meal added to your Nutrition Tracker as Planned! 💚";
+
+        plannerFoodForm.reset();
+
+    } catch (error) {
+
+        status.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "+ Add to Nutrition Tracker";
+
+    }
+
+});
+
+</script>
+
+    <script src="/static/back-button.js"></script>
+</body>
+</html>

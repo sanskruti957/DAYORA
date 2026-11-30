@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYORA | Your Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+</head>
+
+<body class="profile-page">
+
+<div class="profile-container">
+
+    <div class="profile-top">
+        <a href="/" class="profile-brand">🌿 DAYORA</a>
+        <span class="profile-top-sticker">🌷 ✨</span>
+    </div>
+
+    <section class="profile-welcome">
+        <div class="profile-welcome-text">
+            <p class="profile-eyebrow">A LITTLE SPACE FOR YOU</p>
+            <h1>Let's get to know <span>you.</span></h1>
+            <p class="profile-description">
+                Your journey starts with understanding your everyday life.
+                Tell us a little about yourself so DAYORA can grow with you.
+            </p>
+        </div>
+
+        <div class="profile-illustration">
+            <span class="profile-plant">🪴</span>
+            <span class="profile-flower">🌼</span>
+            <span class="profile-sparkle">✧</span>
+        </div>
+    </section>
+
+    <section class="profile-form-card">
+
+        <div class="form-heading">
+            <span class="form-heading-icon">💚</span>
+            <div>
+                <h2>Your personal details</h2>
+                <p>Every detail helps make your experience yours.</p>
+            </div>
+        </div>
+
+        <form action="/save-profile" method="POST">
+            <div class="profile-form">
+
+                <div class="form-field">
+                    <label for="name">What should we call you?</label>
+                    <input id="name" type="text" name="name"
+                           placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="age">Your age</label>
+                    <input id="age" type="number" name="age"
+                           placeholder="Enter your age"
+                           min="13" max="120" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="height">Height (in cm)</label>
+                        <input id="height" type="number" name="height"
+                               placeholder="Example: 165"
+                               min="50" max="250">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="weight">Weight (in kg)</label>
+                        <input id="weight" type="number" name="weight"
+                               placeholder="Example: 60"
+                               min="10" max="500">
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="goal">What is your main goal?</label>
+                    <select id="goal" name="goal" required>
+                        <option value="">Choose your goal</option>
+                        <option value="Fitness">Improve fitness</option>
+                        <option value="Weight management">Weight management</option>
+                        <option value="Healthy eating">Healthy eating</option>
+                        <option value="Better sleep">Better sleep</option>
+                        <option value="Balanced lifestyle">Balanced lifestyle</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="activity">How active are you?</label>
+                    <select id="activity" name="activity" required>
+                        <option value="">Choose activity level</option>
+                        <option value="Low">Not very active</option>
+                        <option value="Moderate">Moderately active</option>
+                        <option value="High">Very active</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="profile-save-button">
+                    Save my profile <span>→</span>
+                </button>
+
+            </div>
+        </form>
+
+    </section>
+
+    <div class="profile-reminder">
+        <span>🌻</span>
+        <p>A healthier lifestyle begins with small, thoughtful steps.</p>
+    </div>
+
+    <footer class="profile-footer">
+        Made with 💚 for your better days · DAYORA
+    </footer>
+
+</div>
+
+    <script src="/static/back-button.js"></script>
+</body>
+</html>

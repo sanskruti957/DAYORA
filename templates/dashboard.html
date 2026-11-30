@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYORA | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard">
+
+    <div class="dashboard-top">
+        <span class="brand-mark">🌿 DAYORA</span>
+        <span class="top-sticker">☁️ ✨ 🌷</span>
+    </div>
+
+    <section class="welcome-banner">
+        <div class="welcome-content">
+            <p class="tagline">YOUR LIFE. YOUR RHYTHM. YOUR FUTURE.</p>
+
+            {% if profile %}
+                <h1>Good day, <span>{{ profile['name'] }}</span>! 🌷</h1>
+            {% else %}
+                <h1>Good day, <span>you</span>! 🌷</h1>
+            {% endif %}
+
+            <p class="description">
+                Every little step you take today is an investment in yourself.
+                Take a breath, and make today count.
+            </p>
+
+            <a href="/profile" class="welcome-button">My Profile →</a>
+        </div>
+
+        <div class="welcome-art" aria-label="Decorative wellness illustration">
+            <span class="art-sparkle sparkle-one">✦</span>
+            <span class="art-sparkle sparkle-two">✧</span>
+            <div class="art-circle">
+                <span class="plant-sticker">🪴</span>
+            </div>
+            <span class="art-flower">🌼</span>
+        </div>
+    </section>
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">YOUR DAILY SPACE</p>
+            <h2>A little care goes a long way.</h2>
+        </div>
+        <span class="heading-sticker">🦋</span>
+    </div>
+
+    {% set calorie_goal = goals['calories'] if goals else 2000 %}
+    {% set protein_goal = goals['protein'] if goals else 100 %}
+    {% set carbs_goal = goals['carbs'] if goals else 250 %}
+    {% set fats_goal = goals['fats'] if goals else 65 %}
+
+    <div class="dashboard-grid">
+
+        <!-- WATER TRACKER -->
+        <a href="/water" class="dash-card water-link">
+            <div class="card-top">
+                <span class="card-icon">💧</span>
+                <span class="sticker-small">🌊</span>
+            </div>
+
+            <h2>Water Tracker</h2>
+            <h3>{{ intake }} <small>ml</small></h3>
+            <p>Today's water intake</p>
+
+            <div class="progress-background">
+                <div class="progress-fill"
+                     style="width: {{ [intake / 2000 * 100, 100] | min }}%;">
+                </div>
+            </div>
+
+            <span class="card-link">Keep hydrated →</span>
+        </a>
+
+        <!-- NUTRITION -->
+        <a href="/nutrition" class="dash-card food-link">
+            <div class="card-top">
+                <span class="card-icon">🍓</span>
+                <span class="sticker-small">🥑</span>
+            </div>
+
+            <h2>Nutrition</h2>
+
+            <h3>
+                {{ totals['calories'] | round(0) | int }}
+                <small>/ {{ calorie_goal | round(0) | int }} kcal</small>
+            </h3>
+
+            <p>Calories consumed today</p>
+
+            <div class="progress-background">
+                <div class="progress-fill"
+                     style="width: {{ [totals['calories'] / calorie_goal * 100 if calorie_goal else 0, 100] | min }}%;">
+                </div>
+            </div>
+
+            <div class="nutrition-details">
+                <p>🥚 Protein: {{ totals['protein'] | round(1) }} / {{ protein_goal }} g</p>
+                <p>🍞 Carbs: {{ totals['carbs'] | round(1) }} / {{ carbs_goal }} g</p>
+                <p>🥑 Fats: {{ totals['fats'] | round(1) }} / {{ fats_goal }} g</p>
+            </div>
+
+            <span class="card-link">View nutrition details →</span>
+        </a>
+
+        <!-- EXERCISE -->
+        <a href="/exercise" class="dash-card exercise-link">
+            <div class="card-top">
+                <span class="card-icon">🏃🏻‍♀️</span>
+                <span class="sticker-small">💪</span>
+            </div>
+
+            <h2>Exercise</h2>
+
+            <h3>
+                {{ workout_summary['total_minutes'] }}
+                <small>minutes</small>
+            </h3>
+
+            <p>Workout time today</p>
+
+            <div class="exercise-details">
+                <p>🔥 Calories burned:
+                    {{ workout_summary['total_calories'] }}
+                </p>
+
+                <p>✅ Completed exercises:
+                    {{ workout_summary['completed_exercises'] }}
+                </p>
+
+                <p>🏋️ Total exercises:
+                    {{ workout_summary['total_exercises'] }}
+                </p>
+            </div>
+
+            <span class="card-link">Open exercise planner →</span>
+        </a>
+
+        <!-- SLEEP -->
+        <a href="/sleep" class="dash-card sleep-link">
+    <div class="card-top">
+        <span class="card-icon">🌙</span>
+        <span class="sticker-small">⭐</span>
+    </div>
+
+    <h2>Sleep</h2>
+    <p>Slow down, rest well and give your body the care it deserves.</p>
+    <span class="card-link">Track your sleep →</span>
+</a>
+
+        <!-- DAILY GOALS -->
+        <a href="/daily-goals" class="dash-card goals-link">
+    <div class="card-top">
+        <span class="card-icon">🎯</span>
+        <span class="sticker-small">🌈</span>
+    </div>
+
+    <h2>Daily Goals</h2>
+    <p>Small steps create beautiful changes. Keep moving forward.</p>
+    <span class="card-link">View your goals →</span>
+</a>
+
+    </div>
+
+    <section class="motivation-card">
+        <span class="motivation-sticker">🌻</span>
+        <div>
+            <p class="eyebrow">A LITTLE REMINDER</p>
+            <h2>You don't have to be perfect.</h2>
+            <p>Just show up for yourself, one day at a time. 💚</p>
+        </div>
+        <span class="motivation-sparkle">✨</span>
+    </section>
+
+    <div class="dashboard-actions">
+        <a href="/profile" class="action-button">👤 Update Profile</a>
+        <a href="/water-history" class="action-button">💧 Water History</a>
+        <a href="/exercise-history" class="action-button">🏋️ Workout History</a>
+    </div>
+
+    <footer class="dashboard-footer">
+        Made with 💚 for your better days · DAYORA
+    </footer>
+
+</div>
+
+    <script src="/static/back-button.js"></script>
+</body>
+</html>

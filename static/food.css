@@ -1,0 +1,449 @@
+
+/* =====================================
+   DAYORA FOOD INTELLIGENCE
+   Sage Green + Warm Cream Theme
+===================================== */
+
+.food-page-body {
+    margin: 0;
+    min-height: 100vh;
+    background: #f4f5e9;
+    color: #344b3b;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.food-page-body * {
+    box-sizing: border-box;
+}
+
+.food-page {
+    width: min(1100px, 92%);
+    margin: auto;
+    padding: 35px 0 65px;
+}
+
+/* HEADER */
+
+.food-page .tagline {
+    text-align: center;
+    color: #84977e;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.food-page .page-heading {
+    position: relative;
+    text-align: center;
+    padding: 30px 15px 38px;
+    margin-bottom: 15px;
+}
+
+.food-page .page-heading::before {
+    content: "🍓";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    font-size: 36px;
+    animation: foodFloat 4s ease-in-out infinite;
+}
+
+.food-page .page-heading::after {
+    content: "🥑";
+    position: absolute;
+    right: 8%;
+    bottom: 20px;
+    font-size: 38px;
+    animation: foodFloat 4s ease-in-out infinite 1s;
+}
+
+.food-page .page-heading h1 {
+    color: #365442;
+    font-size: clamp(30px, 5vw, 47px);
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.food-page .page-heading p {
+    color: #879487;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* MAIN SECTIONS */
+
+.food-page .section {
+    position: relative;
+    background: #fffef8;
+    border: 1px solid #e6eadf;
+    border-radius: 25px;
+    padding: 27px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 30px rgba(65, 91, 67, 0.07);
+}
+
+.food-page .section h2 {
+    color: #405d48;
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+
+.food-page .section-description {
+    color: #899487;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* SEARCH */
+
+.food-page .search-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.food-page input,
+.food-page select {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    background: #f6f8f1;
+    color: #405744;
+    border: 1px solid #dfe7d9;
+    border-radius: 13px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.food-page input:focus,
+.food-page select:focus {
+    border-color: #8eae91;
+    box-shadow: 0 0 0 3px rgba(142, 174, 145, 0.13);
+}
+
+.food-page input::placeholder {
+    color: #a0aa9c;
+}
+
+.food-page button,
+.food-page .action-link,
+.food-page .meal-planner-link {
+    border: none;
+    border-radius: 13px;
+    padding: 14px 19px;
+    background: #789b80;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+.food-page button:hover,
+.food-page .action-link:hover,
+.food-page .meal-planner-link:hover {
+    background: #587b62;
+    transform: translateY(-2px);
+}
+
+.food-page button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.food-page .secondary-button {
+    background: #e6eee3;
+    color: #49664f;
+}
+
+.food-page .secondary-button:hover {
+    background: #d8e6d7;
+}
+
+/* CAMERA */
+
+.food-page .camera-area {
+    background: #f5f8f1;
+    border: 1px dashed #b4c9b1;
+    border-radius: 20px;
+    padding: 22px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.food-page video,
+.food-page .preview-image {
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin: 18px auto;
+    border-radius: 18px;
+    background: #e8eee5;
+    object-fit: cover;
+}
+
+.food-page .camera-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.food-page .status {
+    color: #829183;
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.food-page .hidden {
+    display: none !important;
+}
+
+/* AI RESULTS */
+
+.food-page .result-area {
+    margin-top: 30px;
+}
+
+.food-page .result-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.food-page .result-header h2 {
+    margin: 5px 0;
+}
+
+.food-page .result-label {
+    color: #8aa58a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.food-page .confidence {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 750;
+    background: #e6f0e4;
+    color: #54795c;
+}
+
+.food-page .confidence.low {
+    color: #9a6d32;
+    background: #fff0d9;
+}
+
+.food-page .confidence.medium {
+    color: #8b793c;
+    background: #f8f1d8;
+}
+
+.food-page .food-title-card {
+    background: linear-gradient(135deg, #e7f0e3, #f6f3df);
+    border: 1px solid #dce8d7;
+    border-radius: 21px;
+    padding: 25px;
+    margin-bottom: 18px;
+}
+
+.food-page .food-title-card h2 {
+    color: #3d5b45;
+    font-size: clamp(25px, 4vw, 35px);
+    margin: 12px 0;
+}
+
+.food-page .result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.food-page .info-card {
+    background: #f6f8f1;
+    border: 1px solid #e6ecdf;
+    border-radius: 18px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.food-page .info-card h3 {
+    font-size: 15px;
+    margin: 0 0 12px;
+    color: #64836a;
+}
+
+.food-page .info-card p {
+    margin: 0;
+    color: #697a6c;
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.food-page .nutrition-card {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #e9f2e5, #f5f5e8);
+    border-color: #dce8d7;
+}
+
+.food-page .nutrition-note {
+    color: #929e8e;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 13px;
+}
+
+/* FOOD MEMORY */
+
+.food-page .food-library-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.food-page .food-item {
+    background: #f4f7ef;
+    border: 1px solid #e5ebdf;
+    border-radius: 18px;
+    padding: 19px;
+    transition: 0.2s ease;
+}
+
+.food-page .food-item:hover {
+    background: #edf4e9;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(65, 91, 67, 0.08);
+}
+
+.food-page .food-item h3 {
+    color: #49674f;
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+.food-page .food-item p {
+    color: #879487;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* FILTERS */
+
+.food-page .filter-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 11px;
+    margin-top: 20px;
+}
+
+/* BOTTOM LINKS */
+
+.food-page .bottom-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 13px;
+    margin-top: 28px;
+}
+
+.food-page .error-text {
+    color: #b65c5c;
+}
+
+/* FLOATING DECORATION */
+
+@keyframes foodFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .food-page {
+        width: 94%;
+        padding-top: 25px;
+    }
+
+    .food-page .section {
+        padding: 20px 17px;
+        border-radius: 21px;
+    }
+
+    .food-page .search-row {
+        flex-direction: column;
+    }
+
+    .food-page .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .food-page .nutrition-card {
+        grid-column: auto;
+    }
+
+    .food-page .food-library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .food-page .filter-row {
+        grid-template-columns: 1fr;
+    }
+
+    .food-page .page-heading::before {
+        left: 1%;
+        font-size: 27px;
+    }
+
+    .food-page .page-heading::after {
+        right: 1%;
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 420px) {
+    .food-page .food-library-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .food-page .camera-buttons {
+        flex-direction: column;
+    }
+
+    .food-page .camera-buttons button {
+        width: 100%;
+    }
+
+    .food-page .bottom-links {
+        flex-direction: column;
+    }
+
+    .food-page .bottom-links a {
+        width: 100%;
+    }
+}
+

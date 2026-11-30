@@ -1,0 +1,533 @@
+/* =========================================
+   DAYORA — MEAL STUDIO
+   Sage green • Warm cream • Soft wellness
+========================================= */
+
+body.meal-planner-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #f4f5e9;
+    color: #344b3b;
+    font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+}
+
+.meal-planner-page *,
+.meal-planner-page *::before,
+.meal-planner-page *::after {
+    box-sizing: border-box;
+}
+
+/* APP LAYOUT */
+
+.meal-planner-page .app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.meal-planner-page .sidebar {
+    width: 245px;
+    min-width: 245px;
+    min-height: 100vh;
+    padding: 30px 19px;
+    background: #e5ecdf;
+    border-right: 1px solid #dce5d7;
+    display: flex;
+    flex-direction: column;
+}
+
+.meal-planner-page .brand {
+    color: #315d45;
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: 3px;
+}
+
+.meal-planner-page .brand-sub {
+    color: #82927b;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    margin-top: 7px;
+}
+
+.meal-planner-page .nav-label {
+    margin: 42px 0 15px 10px;
+    color: #91a08b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.meal-planner-page .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.meal-planner-page .nav-link {
+    display: block;
+    padding: 13px 14px;
+    color: #647967;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 13px;
+    transition: background .2s, color .2s;
+}
+
+.meal-planner-page .nav-link:hover {
+    background: #f4f5e9;
+    color: #315d45;
+}
+
+.meal-planner-page .nav-link.active {
+    background: #789b80;
+    color: #fff;
+    box-shadow: 0 5px 15px #789b8025;
+}
+
+.meal-planner-page .sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+    color: #8a9986;
+    font-size: 11px;
+}
+
+.meal-planner-page .main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px clamp(20px, 4vw, 55px) 45px;
+}
+
+.meal-planner-page .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.meal-planner-page .breadcrumb {
+    color: #91a08b;
+    font-size: 12px;
+}
+
+.meal-planner-page .breadcrumb strong {
+    color: #49664f;
+}
+
+.meal-planner-page .profile-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #58705c;
+    font-size: 12px;
+}
+
+.meal-planner-page .avatar {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #dce9d7;
+    color: #42644b;
+    font-weight: 800;
+}
+
+/* HERO */
+
+.meal-planner-page .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    overflow: hidden;
+    min-height: 245px;
+    padding: 38px 43px;
+    margin-bottom: 27px;
+    border: 1px solid #d3e0cd;
+    border-radius: 29px;
+    background: linear-gradient(120deg, #dce9d7, #edf0df);
+}
+
+.meal-planner-page .hero > div:first-child {
+    position: relative;
+    z-index: 1;
+}
+
+.meal-planner-page .eyebrow {
+    color: #82927b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 13px;
+}
+
+.meal-planner-page .hero h1 {
+    color: #294b38;
+    font-size: clamp(29px, 4vw, 43px);
+    line-height: 1.2;
+    margin: 0 0 13px;
+    font-weight: 800;
+}
+
+.meal-planner-page .hero p {
+    max-width: 470px;
+    color: #637768;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.meal-planner-page .hero-art {
+    flex-shrink: 0;
+    width: 145px;
+    height: 145px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #f5f1dc;
+    font-size: 75px;
+    box-shadow: 0 12px 30px #58765b20;
+    transform: rotate(-7deg);
+}
+
+/* CONTENT */
+
+.meal-planner-page .content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(230px, .85fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.meal-planner-page .card {
+    min-width: 0;
+    padding: 26px;
+    margin-bottom: 22px;
+    background: #fffef8;
+    border: 1px solid #e6eadf;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(65, 91, 67, .07);
+}
+
+.meal-planner-page .card-heading,
+.meal-planner-page .result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.meal-planner-page h2 {
+    color: #405d48;
+    font-size: 22px;
+    line-height: 1.35;
+    margin: 0;
+}
+
+.meal-planner-page h3 {
+    color: #49664f;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+.meal-planner-page .card-description {
+    color: #899487;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 0 22px;
+}
+
+.meal-planner-page .pill {
+    display: inline-block;
+    padding: 8px 12px;
+    color: #64816a;
+    background: #edf3e8;
+    border: 1px solid #e0e9da;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* FORM */
+
+.meal-planner-page .field {
+    min-width: 0;
+    margin-bottom: 17px;
+}
+
+.meal-planner-page .field label {
+    display: block;
+    color: #607664;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.meal-planner-page .field input,
+.meal-planner-page .field select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    color: #405744;
+    background: #f6f8f1;
+    border: 1px solid #dfe7d9;
+    border-radius: 13px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.meal-planner-page .field input:focus,
+.meal-planner-page .field select:focus {
+    border-color: #8eae91;
+    box-shadow: 0 0 0 3px rgba(142, 174, 145, .13);
+}
+
+.meal-planner-page .field input::placeholder {
+    color: #a0aa9c;
+}
+
+.meal-planner-page .two-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.meal-planner-page .primary-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 14px 20px;
+    color: #fff;
+    background: #789b80;
+    border: none;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.meal-planner-page .primary-btn:hover {
+    background: #587b62;
+    transform: translateY(-2px);
+}
+
+.meal-planner-page .primary-btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.meal-planner-page .status {
+    color: #789078;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 12px 0 0;
+}
+
+/* SIDE TIPS */
+
+.meal-planner-page .tip-card {
+    padding: 20px;
+    margin-bottom: 16px;
+    background: #f0f4e9;
+    border: 1px solid #e1e9d9;
+    border-radius: 20px;
+}
+
+.meal-planner-page .tip-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: #fffef8;
+    border-radius: 14px;
+    font-size: 22px;
+}
+
+.meal-planner-page .tip-card h3 {
+    margin: 13px 0 7px;
+}
+
+.meal-planner-page .tip-card p {
+    color: #819080;
+    font-size: 12px;
+    line-height: 1.75;
+    margin: 0;
+}
+
+.meal-planner-page .mini-card {
+    padding: 21px;
+    margin-bottom: 16px;
+    background: #fffef8;
+    border: 1px solid #e6eadf;
+    border-radius: 20px;
+}
+
+.meal-planner-page .mini-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    color: #718271;
+    font-size: 12px;
+    border-bottom: 1px solid #edf0e7;
+}
+
+.meal-planner-page .mini-row:last-child {
+    border-bottom: none;
+}
+
+/* GENERATED MEALS */
+
+.meal-planner-page #resultSection {
+    margin-top: 5px;
+}
+
+.meal-planner-page #mealAnswer {
+    color: #526a56;
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.meal-planner-page #mealAnswer h3 {
+    margin-top: 22px;
+}
+
+.meal-planner-page #mealAnswer ul {
+    padding-left: 22px;
+}
+
+.meal-planner-page #mealAnswer li {
+    margin-bottom: 8px;
+}
+
+.meal-planner-page .save-area {
+    margin-top: 22px;
+}
+
+.meal-planner-page .result-note {
+    color: #98a091;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+.meal-planner-page .footer {
+    padding: 22px 5px 5px;
+    color: #9aa493;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .meal-planner-page .sidebar {
+        width: 205px;
+        min-width: 205px;
+        padding: 25px 13px;
+    }
+
+    .meal-planner-page .main {
+        padding: 22px;
+    }
+
+    .meal-planner-page .content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .meal-planner-page .hero {
+        padding: 30px;
+    }
+
+    .meal-planner-page .hero-art {
+        width: 115px;
+        height: 115px;
+        font-size: 60px;
+    }
+}
+
+@media (max-width: 620px) {
+    .meal-planner-page .app {
+        display: block;
+    }
+
+    .meal-planner-page .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .meal-planner-page .nav-label,
+    .meal-planner-page .sidebar-bottom {
+        display: none;
+    }
+
+    .meal-planner-page .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+
+    .meal-planner-page .nav-link {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .meal-planner-page .main {
+        padding: 18px 15px 30px;
+    }
+
+    .meal-planner-page .hero {
+        min-height: auto;
+        padding: 25px 22px;
+        border-radius: 23px;
+    }
+
+    .meal-planner-page .hero-art {
+        width: 75px;
+        height: 75px;
+        font-size: 42px;
+    }
+
+    .meal-planner-page .hero h1 {
+        font-size: 29px;
+    }
+
+    .meal-planner-page .hero p {
+        font-size: 12px;
+    }
+
+    .meal-planner-page .card {
+        padding: 20px;
+        border-radius: 21px;
+    }
+
+    .meal-planner-page .two-fields {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 390px) {
+    .meal-planner-page .hero-art {
+        display: none;
+    }
+
+    .meal-planner-page .two-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

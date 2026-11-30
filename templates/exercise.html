@@ -1,0 +1,816 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DAYORA | AI Fitness Studio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f1e8;
+            color: #344b3c;
+        }
+
+        header {
+            background: #344b3c;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #e5e0d2;
+            margin-bottom: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #344b3c;
+        }
+
+        .summary {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .summary-box {
+            flex: 1;
+            min-width: 120px;
+            background: #e8eee5;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .summary-box strong {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 9px;
+            border: 1px solid #d5d8ce;
+            font-size: 15px;
+        }
+
+        button {
+            background: #344b3c;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #26392d;
+        }
+
+        .workout {
+            border: 1px solid #e1e5dc;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 12px;
+        }
+
+        .workout h3 {
+            margin-top: 0;
+        }
+
+        .workout button {
+            width: auto;
+            padding: 9px 15px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #e8eee5;
+            font-size: 13px;
+        }
+
+        .links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .links a {
+            color: #344b3c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #message {
+            font-weight: bold;
+            color: #344b3c;
+        }
+
+        /* AI FITNESS STUDIO */
+
+        .studio-card {
+            background: linear-gradient(135deg, #344b3c, #526e58);
+            color: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
+        }
+
+        .studio-card h2 {
+            color: white;
+            font-size: 25px;
+        }
+
+        .studio-card p {
+            color: #e5eadd;
+            line-height: 1.6;
+        }
+
+        .studio-card label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .studio-card select {
+            background: white;
+            color: #344b3c;
+        }
+
+        .studio-button {
+            background: #dce9d8;
+            color: #344b3c;
+            font-weight: bold;
+            border: none;
+        }
+
+        .studio-button:hover {
+            background: #c6d9c0;
+        }
+
+        .studio-note {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .trainer-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .trainer-tag {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 9px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .video-info {
+            display: none;
+            background: #e8eee5;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 15px;
+            color: #344b3c;
+        }
+
+        .video-info a {
+            color: #344b3c;
+            font-weight: bold;
+        }
+
+        /* PERSONALIZED WORKOUT */
+
+        .ai-plan-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .ai-plan-card button {
+            background: #526e58;
+        }
+
+        .plan-item {
+            background: #e8eee5;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 12px;
+            border-left: 4px solid #526e58;
+        }
+
+        .plan-item h3 {
+            margin: 0 0 8px;
+        }
+
+        .plan-item p {
+            margin: 5px 0;
+        }
+
+        #planMessage {
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .safety-note {
+            font-size: 13px;
+            color: #667467;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 12px;
+            }
+
+            .summary-box {
+                min-width: 40%;
+            }
+        }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DAYORA</h1>
+    <p>Your Life. Your Rhythm. Your Future.</p>
+</header>
+
+<div class="container">
+
+    <!-- WORKOUT SUMMARY -->
+
+    <div class="card">
+
+        <h2>🏋️ Exercise Planner</h2>
+
+        <p>Build healthy habits, one workout at a time.</p>
+
+        <div class="summary">
+
+            <div class="summary-box">
+                <strong>{{ summary['total_exercises'] }}</strong>
+                Total Workouts
+            </div>
+
+            <div class="summary-box">
+                <strong>{{ summary['completed_exercises'] }}</strong>
+                Completed
+            </div>
+
+            <div class="summary-box">
+                <strong>{{ summary['total_minutes'] }}</strong>
+                Minutes
+            </div>
+
+            <div class="summary-box">
+                <strong>{{ summary['total_calories'] }}</strong>
+                Calories Burned
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PERSONALIZED WORKOUT PLAN -->
+
+    <div class="ai-plan-card">
+
+        <h2>✨ Your Personalized Workout Plan</h2>
+
+        <p>
+            DAYORA uses your saved fitness goal and activity level
+            to suggest exercises for your daily routine.
+        </p>
+
+        <button type="button" onclick="generateWorkoutPlan()">
+            ✨ Generate My Workout Plan
+        </button>
+
+        <p id="planMessage"></p>
+
+        <div id="planDetails"></div>
+
+        <p class="safety-note">
+            Start gently, maintain proper form and stop if you feel
+            pain, dizziness or unusual discomfort. These are general
+            exercise suggestions, not medical advice.
+        </p>
+
+    </div>
+
+
+    <!-- DAYORA AI FITNESS STUDIO -->
+
+    <div class="studio-card">
+
+        <h2>🤖 DAYORA AI Fitness Studio</h2>
+
+        <p>
+            Your personal fitness companion.
+            Discover workouts and learn the correct exercise techniques.
+        </p>
+
+        <div class="trainer-info">
+
+            <span class="trainer-tag">👩 Female Trainer</span>
+            <span class="trainer-tag">👨 Male Trainer</span>
+            <span class="trainer-tag">🎮 3D + Realistic Trainers</span>
+            <span class="trainer-tag">⭐ Intermediate Level</span>
+
+        </div>
+
+        <label for="exerciseVideo">Choose your exercise</label>
+
+        <select id="exerciseVideo">
+
+            <option value="squats exercise demonstration proper form">Squats</option>
+            <option value="push ups exercise demonstration proper form">Push-ups</option>
+            <option value="plank exercise demonstration proper form">Plank</option>
+            <option value="jumping jacks exercise demonstration">Jumping Jacks</option>
+            <option value="yoga stretching routine">Yoga</option>
+            <option value="cardio workout at home">Cardio</option>
+            <option value="dumbbell strength training exercise">Strength Training</option>
+            <option value="lunges exercise demonstration proper form">Lunges</option>
+            <option value="mountain climbers exercise demonstration">Mountain Climbers</option>
+            <option value="full body stretching routine">Full Body Stretching</option>
+
+        </select>
+
+        <label for="trainerGender">Choose your trainer</label>
+
+        <select id="trainerGender">
+            <option value="female">Female Trainer</option>
+            <option value="male">Male Trainer</option>
+        </select>
+
+        <label for="trainerStyle">Choose trainer style</label>
+
+        <select id="trainerStyle">
+            <option value="realistic">Realistic Human Trainer</option>
+            <option value="3D animated">3D Animated Trainer</option>
+        </select>
+
+        <button
+            type="button"
+            class="studio-button"
+            onclick="findExerciseVideo()">
+            ▶ Find Exercise Videos
+        </button>
+
+        <div class="video-info" id="videoInfo">
+
+            <strong>🎬 Your exercise videos are ready!</strong>
+
+            <p id="selectedExercise"></p>
+
+            <a
+                id="videoLink"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer">
+                Watch Exercise Demonstrations →
+            </a>
+
+        </div>
+
+        <p class="studio-note">
+            Video demonstrations open in YouTube.
+            Custom AI-generated trainer videos will be added in a future module.
+        </p>
+
+    </div>
+
+
+    <!-- ADD WORKOUT FORM -->
+
+    <div class="card">
+
+        <h2>➕ Add a Workout</h2>
+
+        <form id="workoutForm">
+
+            <label for="workoutName">Workout name</label>
+
+            <input
+                type="text"
+                id="workoutName"
+                placeholder="Example: Walking"
+                maxlength="100"
+                required
+            >
+
+            <label for="workoutType">Category</label>
+
+            <select id="workoutType" required>
+                <option value="cardio">Cardio</option>
+                <option value="strength">Strength</option>
+                <option value="flexibility">Stretching</option>
+                <option value="yoga">Yoga</option>
+                <option value="sports">Sports</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="workoutMinutes">Duration (minutes)</label>
+
+            <input
+                type="number"
+                id="workoutMinutes"
+                placeholder="Duration in minutes"
+                min="1"
+                max="1440"
+                required
+            >
+
+            <button type="submit">Add Workout</button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+
+    <!-- TODAY'S WORKOUTS -->
+
+    <div class="card">
+
+        <h2>📅 Today's Workouts</h2>
+
+        <div id="workoutList">
+
+            {% if workouts %}
+
+                {% for workout in workouts %}
+
+                    <div class="workout">
+
+                        <h3>
+                            {% if 'workout_name' in workout.keys() %}
+                                {{ workout['workout_name'] }}
+                            {% elif 'name' in workout.keys() %}
+                                {{ workout['name'] }}
+                            {% else %}
+                                Workout
+                            {% endif %}
+                        </h3>
+
+                        <p>
+                            <strong>Category:</strong>
+                            {% if 'category' in workout.keys() %}
+                                {{ workout['category']|title }}
+                            {% elif 'type' in workout.keys() %}
+                                {{ workout['type'] }}
+                            {% else %}
+                                Exercise
+                            {% endif %}
+                        </p>
+
+                        <p>
+                            <strong>Duration:</strong>
+                            {% if 'duration' in workout.keys() %}
+                                {{ workout['duration'] }}
+                            {% elif 'minutes' in workout.keys() %}
+                                {{ workout['minutes'] }}
+                            {% else %}
+                                0
+                            {% endif %}
+                            minutes
+                        </p>
+
+                        {% if 'completed' in workout.keys() and workout['completed'] %}
+
+                            <span class="status">✅ Completed</span>
+
+                        {% else %}
+
+                            {% if 'id' in workout.keys() %}
+                                <button onclick="completeWorkout({{ workout['id'] }})">
+                                    Mark Completed
+                                </button>
+                            {% elif 'workout_id' in workout.keys() %}
+                                <button onclick="completeWorkout({{ workout['workout_id'] }})">
+                                    Mark Completed
+                                </button>
+                            {% endif %}
+
+                        {% endif %}
+
+                        {% if 'id' in workout.keys() %}
+                            <button onclick="deleteWorkout({{ workout['id'] }})">
+                                Delete
+                            </button>
+                        {% elif 'workout_id' in workout.keys() %}
+                            <button onclick="deleteWorkout({{ workout['workout_id'] }})">
+                                Delete
+                            </button>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No workouts added today. Start with a short walk! 🌿</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="card links">
+
+        <a href="/exercise-history">📊 Workout History</a>
+        <a href="/dashboard">← Dashboard</a>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // PERSONALIZED WORKOUT PLAN
+
+    async function generateWorkoutPlan() {
+
+        const message = document.getElementById("planMessage");
+        const details = document.getElementById("planDetails");
+
+        message.textContent = "Creating your personalized workout plan...";
+        details.innerHTML = "";
+
+        try {
+
+            const response = await fetch("/api/ai-workout-plan");
+            const result = await response.json();
+
+            if (!response.ok) {
+                message.textContent = result.error || "Could not create your plan.";
+                return;
+            }
+
+            message.textContent =
+                "💚 " + result.message +
+                " Goal: " + result.goal +
+                " | Activity: " + result.activity;
+
+            result.recommendations.forEach(function(item) {
+
+                const card = document.createElement("div");
+                card.className = "plan-item";
+
+                const title = document.createElement("h3");
+                title.textContent = "🏃 " + item.name;
+
+                const duration = document.createElement("p");
+                duration.textContent = "Duration: " + item.duration;
+
+                const category = document.createElement("p");
+                category.textContent = "Category: " + item.category;
+
+                card.appendChild(title);
+                card.appendChild(duration);
+                card.appendChild(category);
+
+                details.appendChild(card);
+
+            });
+
+            const note = document.createElement("p");
+            note.className = "safety-note";
+            note.textContent = result.safety_note;
+
+            details.appendChild(note);
+
+        } catch (error) {
+
+            console.error("Workout plan error:", error);
+
+            message.textContent =
+                "Connection error. Please check that DAYORA is running.";
+
+        }
+
+    }
+
+
+    // EXERCISE VIDEO DISCOVERY
+
+    function findExerciseVideo() {
+
+        const exercise =
+            document.getElementById("exerciseVideo").value;
+
+        const trainer =
+            document.getElementById("trainerGender").value;
+
+        const style =
+            document.getElementById("trainerStyle").value;
+
+        const searchText =
+            exercise + " " + trainer + " fitness instructor " + style;
+
+        const videoURL =
+            "https://www.youtube.com/results?search_query=" +
+            encodeURIComponent(searchText);
+
+        document.getElementById("selectedExercise").textContent =
+            "Exercise: " + exercise +
+            " | Trainer: " + trainer +
+            " | Style: " + style;
+
+        document.getElementById("videoLink").href = videoURL;
+
+        document.getElementById("videoInfo").style.display = "block";
+
+        window.open(videoURL, "_blank", "noopener");
+
+    }
+
+
+    // ADD WORKOUT
+
+    const form = document.getElementById("workoutForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("workoutName").value.trim();
+
+        const category =
+            document.getElementById("workoutType").value;
+
+        const duration = Number(
+            document.getElementById("workoutMinutes").value
+        );
+
+        if (!name) {
+            message.textContent = "Please enter a workout name.";
+            return;
+        }
+
+        if (!duration || duration < 1 || duration > 1440) {
+            message.textContent = "Please enter a valid duration.";
+            return;
+        }
+
+        const data = {
+            workout_name: name,
+            category: category,
+            exercise_name: name,
+            duration: duration,
+            difficulty: "Intermediate",
+            location: "Home",
+            completed: false,
+            notes: ""
+        };
+
+        message.textContent = "Saving workout...";
+
+        try {
+
+            const response = await fetch("/api/workouts", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+
+                message.textContent = "Workout saved successfully! 🌿";
+                location.reload();
+
+            } else {
+
+                message.textContent =
+                    result.error || "Could not save workout.";
+
+            }
+
+        } catch (error) {
+
+            console.error("Workout error:", error);
+
+            message.textContent =
+                "Connection error. Please check DAYORA is running.";
+
+        }
+
+    });
+
+
+    // COMPLETE WORKOUT
+
+    async function completeWorkout(id) {
+
+        try {
+
+            const response = await fetch(
+                `/api/workouts/${id}/completion`,
+                { method: "POST" }
+            );
+
+            if (response.ok) {
+                location.reload();
+            } else {
+                alert("Could not mark workout as completed.");
+            }
+
+        } catch (error) {
+            alert("Connection error. Please try again.");
+        }
+
+    }
+
+
+    // DELETE WORKOUT
+
+    async function deleteWorkout(id) {
+
+        const confirmed = confirm(
+            "Are you sure you want to delete this workout?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+
+            const response = await fetch(
+                `/api/workouts/${id}`,
+                { method: "DELETE" }
+            );
+
+            if (response.ok) {
+                location.reload();
+            } else {
+                alert("Could not delete workout.");
+            }
+
+        } catch (error) {
+            alert("Connection error. Please try again.");
+        }
+
+    }
+
+</script>
+
+
+
+    <script src="/static/back-button.js"></script>
+</body>
+</html>

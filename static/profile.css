@@ -1,0 +1,279 @@
+
+/* DAYORA PROFILE — BOTANICAL THEME */
+
+body.profile-page {
+    display: block;
+    min-height: 100vh;
+    padding: 0;
+    background: #f4f5eb;
+    color: #294536;
+    font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.profile-page * {
+    box-sizing: border-box;
+}
+
+.profile-container {
+    width: min(760px, 92%);
+    margin: auto;
+    padding: 25px 0 35px;
+    text-align: left;
+}
+
+.profile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.profile-brand {
+    color: #315d45;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.profile-top-sticker {
+    font-size: 23px;
+}
+
+.profile-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 30px 35px;
+    background: linear-gradient(120deg, #dce9d7, #edf0df);
+    border: 1px solid #d3e0cd;
+    border-radius: 28px;
+}
+
+.profile-welcome-text {
+    max-width: 490px;
+}
+
+.profile-eyebrow {
+    color: #718b70;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.profile-page h1 {
+    color: #294b38;
+    font-size: clamp(29px, 5vw, 40px);
+    margin: 13px 0;
+    line-height: 1.2;
+}
+
+.profile-page h1 span {
+    color: #67936c;
+}
+
+.profile-description {
+    color: #637768;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.profile-illustration {
+    width: 145px;
+    height: 145px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #f5f1dc;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.profile-plant {
+    font-size: 75px;
+}
+
+.profile-flower {
+    position: absolute;
+    right: -8px;
+    bottom: 8px;
+    font-size: 35px;
+}
+
+.profile-sparkle {
+    position: absolute;
+    top: 5px;
+    right: 12px;
+    font-size: 30px;
+    color: #a09b59;
+}
+
+.profile-form-card {
+    background: #fffef8;
+    border: 1px solid #e1e5d8;
+    border-radius: 25px;
+    padding: 30px;
+    margin-top: 24px;
+    box-shadow: 0 8px 25px #425d4210;
+}
+
+.form-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #edf0e6;
+    margin-bottom: 22px;
+}
+
+.form-heading-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #edf2e5;
+    border-radius: 16px;
+    font-size: 24px;
+}
+
+.form-heading h2 {
+    color: #315d45;
+    font-size: 20px;
+    margin: 0 0 5px;
+}
+
+.form-heading p {
+    color: #879486;
+    font-size: 13px;
+    margin: 0;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    margin: 0;
+    text-align: left;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.profile-form label {
+    color: #49664d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-form input,
+.profile-form select {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #dfe6d9;
+    border-radius: 12px;
+    background: #f8f9f2;
+    color: #34523e;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.profile-form input::placeholder {
+    color: #a0aa9d;
+}
+
+.profile-form input:focus,
+.profile-form select:focus {
+    border-color: #82a785;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px #82a78520;
+}
+
+.profile-form select option {
+    background: #fffef8;
+    color: #34523e;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.profile-save-button {
+    width: 100%;
+    margin-top: 7px;
+    padding: 16px;
+    border: none;
+    border-radius: 30px;
+    background: #315d45;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.profile-save-button span {
+    margin-left: 7px;
+}
+
+.profile-save-button:hover {
+    background: #477957;
+    transform: translateY(-2px);
+}
+
+.profile-reminder {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #e5ecdc;
+    border: 1px solid #d6e1cf;
+    padding: 16px 20px;
+    border-radius: 18px;
+    margin-top: 20px;
+}
+
+.profile-reminder span {
+    font-size: 30px;
+}
+
+.profile-reminder p {
+    color: #647b66;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.profile-footer {
+    text-align: center;
+    color: #94a18e;
+    font-size: 12px;
+    padding: 25px 0 5px;
+}
+
+@media (max-width: 550px) {
+    .profile-welcome {
+        padding: 25px 22px;
+    }
+
+    .profile-illustration {
+        display: none;
+    }
+
+    .profile-form-card {
+        padding: 22px 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+

@@ -1,0 +1,874 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DAYORA | Food Intelligence</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='food.css') }}">
+</head>
+
+<body class="food-page-body">
+
+<div class="food-page">
+
+    <p class="tagline">
+        YOUR LIFE. YOUR RHYTHM. YOUR FUTURE.
+    </p>
+
+    <header class="page-heading">
+        <h1>Explore the World of Food 🌍</h1>
+        <p>
+            Discover dishes, cultures, ingredients and flavours
+            with your personal food intelligence assistant.
+        </p>
+    </header>
+
+
+    <!-- TEXT FOOD SEARCH -->
+
+    <section class="section">
+
+        <h2>🤖 Ask DAYORA AI</h2>
+
+        <p class="section-description">
+            Search for any dish from around the world.
+        </p>
+
+        <div class="search-row">
+
+            <input
+                type="text"
+                id="aiFoodInput"
+                placeholder="Example: Pav Bhaji, Sushi, Biryani..."
+            >
+
+            <button onclick="askAI()" id="askButton">
+                Ask DAYORA ✨
+            </button>
+
+        </div>
+
+        <div id="aiResult" class="status"></div>
+
+    </section>
+
+
+    <!-- FOOD SCANNER -->
+
+    <section class="section">
+
+        <h2>📸 DAYORA AI Food Scanner</h2>
+
+        <p class="section-description">
+            Capture a food photo or upload an image.
+            DAYORA will analyze the visible food and show
+            its estimated nutritional information.
+        </p>
+
+        <div class="camera-area">
+
+            <p>Camera permission is required.</p>
+
+            <video
+                id="camera"
+                class="hidden"
+                autoplay
+                playsinline
+            ></video>
+
+            <canvas id="canvas" class="hidden"></canvas>
+
+            <img
+                id="preview"
+                class="preview-image hidden"
+                alt="Captured food preview"
+            >
+
+            <div class="camera-buttons">
+
+                <button onclick="startCamera()">
+                    Open Camera 📷
+                </button>
+
+                <button
+                    class="secondary-button"
+                    onclick="stopCamera()"
+                >
+                    Close Camera
+                </button>
+
+                <button
+                    class="secondary-button"
+                    onclick="capturePhoto()"
+                    id="captureButton"
+                    disabled
+                >
+                    Capture Food 📸
+                </button>
+
+            </div>
+
+            <p class="status">
+                Or choose a food photo from your device:
+            </p>
+
+            <input
+                type="file"
+                id="foodImage"
+                accept="image/jpeg,image/png,image/webp"
+            >
+
+            <div class="camera-buttons">
+
+                <button
+                    onclick="scanFood()"
+                    id="scanButton"
+                >
+                    Identify My Food ✨
+                </button>
+
+            </div>
+
+            <p id="scanStatus" class="status"></p>
+
+        </div>
+
+        <!-- MODERN AI RESULTS -->
+
+        <div id="foodResults" class="result-area hidden">
+
+            <div class="result-header">
+
+                <div>
+                    <p class="result-label">
+                        DAYORA FOOD INTELLIGENCE
+                    </p>
+
+                    <h2>Food Analysis</h2>
+                </div>
+
+                <span class="confidence">
+                    AI ANALYSIS
+                </span>
+
+            </div>
+
+            <div class="food-title-card">
+
+                <p class="result-label">IDENTIFIED DISH</p>
+
+                <h2 id="resultFoodName">Food Name</h2>
+
+                <span
+                    id="resultConfidence"
+                    class="confidence"
+                >
+                    Confidence: Unknown
+                </span>
+
+            </div>
+
+            <div class="result-grid">
+
+                <div class="info-card">
+                    <h3>🍽️ Food Description</h3>
+                    <p id="resultDescription"></p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🥗 Other Visible Foods</h3>
+                    <p id="resultOtherFoods"></p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🥕 Possible Ingredients</h3>
+                    <p id="resultIngredients"></p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🌍 Cuisine & Origin</h3>
+                    <p id="resultCuisine"></p>
+                </div>
+
+                <div class="info-card nutrition-card">
+                    <h3>📊 Estimated Nutrition</h3>
+                    <p id="resultNutrition"></p>
+
+                    <div class="nutrition-note">
+                        Nutrition values are AI-generated estimates.
+                        Actual values depend on ingredients and portion size.
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>💚 Dietary Information</h3>
+                    <p id="resultDiet"></p>
+                </div>
+
+            </div>
+
+            <div class="bottom-links">
+                <a
+                    href="/ai-food-library"
+                    class="action-link"
+                >
+                    Open My AI Food Library →
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MY FOOD MEMORY -->
+
+    <section class="section">
+
+        <h2>🧠 My AI Food Library</h2>
+
+        <p class="section-description">
+            Revisit the foods already explored and saved
+            by DAYORA AI.
+        </p>
+
+        <a href="/ai-food-library" class="action-link">
+            Open My Food Memory →
+        </a>
+
+    </section>
+
+
+    <!-- FOOD LIBRARY -->
+
+    <section class="section">
+
+        <h2>🍽️ Food Library</h2>
+
+        <p class="section-description">
+            Explore popular dishes from different countries.
+        </p>
+
+        <div class="filter-row">
+
+            <input
+                type="text"
+                id="foodSearch"
+                placeholder="Search food..."
+                oninput="filterFood()"
+            >
+
+            <select
+                id="countryFilter"
+                onchange="filterFood()"
+            >
+                <option value="all">All Countries</option>
+                <option value="india">India</option>
+                <option value="japan">Japan</option>
+                <option value="italy">Italy</option>
+                <option value="mexico">Mexico</option>
+                <option value="korea">Korea</option>
+                <option value="greece">Greece</option>
+                <option value="china">China</option>
+                <option value="thailand">Thailand</option>
+            </select>
+
+            <select
+                id="mealFilter"
+                onchange="filterFood()"
+            >
+                <option value="all">All Meals</option>
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+                <option value="dinner">Dinner</option>
+                <option value="snack">Snack</option>
+            </select>
+
+        </div>
+
+        <div class="food-library-grid" id="foodGrid">
+
+            <div class="food-item"
+                 data-country="india"
+                 data-meal="breakfast">
+                <h3>Poha 🇮🇳</h3>
+                <p>Indian breakfast made with flattened rice.</p>
+            </div>
+
+            <div class="food-item"
+                 data-country="japan"
+                 data-meal="lunch">
+                <h3>Sushi 🇯🇵</h3>
+                <p>A Japanese dish often made with rice and seafood.</p>
+            </div>
+
+            <div class="food-item"
+                 data-country="italy"
+                 data-meal="dinner">
+                <h3>Pasta 🇮🇹</h3>
+                <p>A popular Italian food with many varieties.</p>
+            </div>
+
+            <div class="food-item"
+                 data-country="mexico"
+                 data-meal="lunch">
+                <h3>Tacos 🇲🇽</h3>
+                <p>A Mexican dish served in a folded tortilla.</p>
+            </div>
+
+            <div class="food-item"
+                 data-country="korea"
+                 data-meal="lunch">
+                <h3>Bibimbap 🇰🇷</h3>
+                <p>Korean rice dish with vegetables and toppings.</p>
+            </div>
+
+            <div class="food-item"
+                 data-country="greece"
+                 data-meal="lunch">
+                <h3>Greek Salad 🇬🇷</h3>
+                <p>A refreshing salad with vegetables and feta.</p>
+            </div>
+
+            <div class="food-item"
+                 data-country="china"
+                 data-meal="dinner">
+                <h3>Fried Rice 🇨🇳</h3>
+                <p>Rice cooked with vegetables and seasonings.</p>
+            </div>
+
+            <div class="food-item"
+                 data-country="thailand"
+                 data-meal="dinner">
+                <h3>Pad Thai 🇹🇭</h3>
+                <p>Thai stir-fried noodles with a savoury sauce.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div class="bottom-links">
+
+<a href="/meal-planner" class="meal-planner-link">
+    🍽️ Open Meal Planner →
+</a>
+
+        <a href="/dashboard" class="action-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // =================================
+    // CAMERA
+    // =================================
+
+    let cameraStream = null;
+    let capturedBlob = null;
+
+    const camera = document.getElementById("camera");
+    const canvas = document.getElementById("canvas");
+    const preview = document.getElementById("preview");
+
+    async function startCamera() {
+
+        try {
+
+            stopCamera();
+
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: "environment"
+                },
+                audio: false
+            });
+
+            camera.srcObject = cameraStream;
+
+            camera.classList.remove("hidden");
+
+            document.getElementById("captureButton").disabled = false;
+
+            document.getElementById("scanStatus").textContent =
+                "Camera is ready. Capture your food.";
+
+        } catch (error) {
+
+            document.getElementById("scanStatus").textContent =
+                "Camera permission denied or camera unavailable. Please upload a photo instead.";
+
+            console.error(error);
+
+        }
+
+    }
+
+
+    function stopCamera() {
+
+        if (cameraStream) {
+
+            cameraStream.getTracks().forEach(track => track.stop());
+
+            cameraStream = null;
+
+        }
+
+        camera.srcObject = null;
+        camera.classList.add("hidden");
+
+        document.getElementById("captureButton").disabled = true;
+
+    }
+
+
+    function capturePhoto() {
+
+        if (!cameraStream) {
+
+            alert("Please open the camera first.");
+            return;
+
+        }
+
+        if (!camera.videoWidth || !camera.videoHeight) {
+
+            alert("Camera is not ready yet. Please try again.");
+            return;
+
+        }
+
+        canvas.width = camera.videoWidth;
+        canvas.height = camera.videoHeight;
+
+        const context = canvas.getContext("2d");
+
+        context.drawImage(
+            camera,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        canvas.toBlob(function(blob) {
+
+            if (!blob) {
+
+                alert("Could not capture the image.");
+                return;
+
+            }
+
+            capturedBlob = blob;
+
+            preview.src = URL.createObjectURL(blob);
+            preview.classList.remove("hidden");
+
+            document.getElementById("foodImage").value = "";
+
+            document.getElementById("scanStatus").textContent =
+                "Food photo captured successfully!";
+
+        }, "image/jpeg", 0.85);
+
+    }
+
+
+    // =================================
+    // FILE UPLOAD
+    // =================================
+
+    document.getElementById("foodImage").addEventListener(
+        "change",
+        function() {
+
+            const file = this.files[0];
+
+            if (!file) return;
+
+            if (file.size > 5 * 1024 * 1024) {
+
+                alert("Image must be smaller than 5 MB.");
+
+                this.value = "";
+                return;
+
+            }
+
+            capturedBlob = null;
+
+            preview.src = URL.createObjectURL(file);
+            preview.classList.remove("hidden");
+
+            document.getElementById("scanStatus").textContent =
+                "Image selected successfully!";
+
+        }
+    );
+
+
+    // =================================
+    // AI FOOD SCANNER
+    // =================================
+
+    async function scanFood() {
+
+        const fileInput = document.getElementById("foodImage");
+        const file = fileInput.files[0];
+
+        let imageToSend = null;
+
+        if (file) {
+
+            imageToSend = file;
+
+        } else if (capturedBlob) {
+
+            imageToSend = capturedBlob;
+
+        }
+
+        if (!imageToSend) {
+
+            alert("Please capture or upload a food photo first.");
+            return;
+
+        }
+
+        const scanButton = document.getElementById("scanButton");
+        const status = document.getElementById("scanStatus");
+
+        scanButton.disabled = true;
+
+        status.textContent =
+            "DAYORA is analyzing your food... Please wait.";
+
+        document.getElementById("foodResults").classList.add("hidden");
+
+        const formData = new FormData();
+
+        formData.append(
+            "image",
+            imageToSend,
+            "food-photo.jpg"
+        );
+
+        try {
+
+            const response = await fetch("/api/food-scan", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.error || "Food scanning failed."
+                );
+
+            }
+
+            displayFoodResults(data.answer);
+
+            status.textContent =
+                "Food analysis completed successfully! 💚";
+
+        } catch (error) {
+
+            status.textContent = error.message;
+
+            console.error(error);
+
+        } finally {
+
+            scanButton.disabled = false;
+
+        }
+
+    }
+
+
+    // =================================
+    // FORMAT AI RESPONSE INTO CARDS
+    // =================================
+
+    function parseFoodResponse(answer) {
+
+        const sections = {};
+
+        const headings = {
+            "MAIN FOOD NAME": "name",
+            "FOOD NAME": "name",
+            "CONFIDENCE": "confidence",
+            "OTHER VISIBLE FOOD ITEMS": "other",
+            "FOOD DESCRIPTION": "description",
+            "DESCRIPTION": "description",
+            "POSSIBLE INGREDIENTS": "ingredients",
+            "CUISINE AND ORIGIN": "cuisine",
+            "APPROXIMATE NUTRITION": "nutrition",
+            "APPROXIMATE NUTRITION PER SERVING": "nutrition",
+            "NUTRITION": "nutrition",
+            "DIETARY AND ALLERGEN NOTES": "diet"
+        };
+
+        const lines = answer.split(/\r?\n/);
+
+        let currentSection = null;
+
+        lines.forEach(line => {
+
+            const trimmed = line.trim();
+
+            const headingMatch = trimmed.match(
+                /^\s*(?:\d+\.\s*)?([A-Z][A-Z ]+):\s*(.*)$/
+            );
+
+            if (headingMatch) {
+
+                const heading = headingMatch[1].trim();
+
+                if (headings[heading]) {
+
+                    currentSection = headings[heading];
+
+                    if (!sections[currentSection]) {
+                        sections[currentSection] = [];
+                    }
+
+                    if (headingMatch[2]) {
+                        sections[currentSection].push(
+                            headingMatch[2].trim()
+                        );
+                    }
+
+                    return;
+
+                }
+
+            }
+
+            if (currentSection && trimmed) {
+
+                sections[currentSection].push(trimmed);
+
+            }
+
+        });
+
+        Object.keys(sections).forEach(key => {
+
+            sections[key] = sections[key].join("\n").trim();
+
+        });
+
+        if (!sections.name) {
+            sections.name = "Food Analysis";
+        }
+
+        if (!sections.description) {
+            sections.description = answer;
+        }
+
+        return sections;
+
+    }
+
+
+    function displayFoodResults(answer) {
+
+        const result = parseFoodResponse(answer);
+
+        document.getElementById("resultFoodName").textContent =
+            result.name || "Unknown Food";
+
+        document.getElementById("resultDescription").textContent =
+            result.description || "No description available.";
+
+        document.getElementById("resultOtherFoods").textContent =
+            result.other || "No additional foods identified.";
+
+        document.getElementById("resultIngredients").textContent =
+            result.ingredients || "Not available.";
+
+        document.getElementById("resultCuisine").textContent =
+            result.cuisine || "Not identified.";
+
+        document.getElementById("resultNutrition").textContent =
+            result.nutrition || "Nutrition estimate unavailable.";
+
+        document.getElementById("resultDiet").textContent =
+            result.diet || "No dietary information available.";
+
+        const confidenceElement =
+            document.getElementById("resultConfidence");
+
+        const confidence = result.confidence || "Not provided";
+
+        confidenceElement.textContent =
+            "Confidence: " + confidence;
+
+        confidenceElement.className = "confidence";
+
+        if (confidence.toLowerCase().includes("low")) {
+
+            confidenceElement.classList.add("low");
+
+        } else if (confidence.toLowerCase().includes("medium")) {
+
+            confidenceElement.classList.add("medium");
+
+        }
+
+        document.getElementById("foodResults").classList.remove("hidden");
+
+        document.getElementById("foodResults").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }
+
+
+    // =================================
+    // TEXT AI FOOD SEARCH
+    // =================================
+
+    async function askAI() {
+
+        const input = document.getElementById("aiFoodInput");
+        const result = document.getElementById("aiResult");
+        const button = document.getElementById("askButton");
+
+        const food = input.value.trim();
+
+        if (!food) {
+
+            result.textContent = "Please enter a food name.";
+            return;
+
+        }
+
+        button.disabled = true;
+
+        result.textContent = "DAYORA AI is thinking...";
+
+        try {
+
+            const response = await fetch("/api/food-search", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    food: food
+                })
+
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.error || "Something went wrong."
+                );
+
+            }
+
+            result.textContent =
+                data.answer + "\n\nSource: " + data.source;
+
+        } catch (error) {
+
+            result.textContent = error.message;
+
+        } finally {
+
+            button.disabled = false;
+
+        }
+
+    }
+
+
+    // =================================
+    // FOOD LIBRARY FILTERS
+    // =================================
+
+    function filterFood() {
+
+        const search = document.getElementById("foodSearch")
+            .value.toLowerCase();
+
+        const country = document.getElementById("countryFilter").value;
+
+        const meal = document.getElementById("mealFilter").value;
+
+        const cards = document.querySelectorAll(".food-item");
+
+        cards.forEach(card => {
+
+            const name = card.textContent.toLowerCase();
+
+            const cardCountry = card.dataset.country;
+            const cardMeal = card.dataset.meal;
+
+            const matchesSearch = name.includes(search);
+
+            const matchesCountry =
+                country === "all" || cardCountry === country;
+
+            const matchesMeal =
+                meal === "all" || cardMeal === meal;
+
+            card.style.display =
+                matchesSearch && matchesCountry && matchesMeal
+                    ? "block"
+                    : "none";
+
+        });
+
+    }
+
+
+    // =================================
+    // ENTER KEY SEARCH
+    // =================================
+
+    document.getElementById("aiFoodInput").addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Enter") {
+                askAI();
+            }
+
+        }
+    );
+
+
+    // Stop camera when leaving the page
+    window.addEventListener("pagehide", stopCamera);
+
+</script>
+
+    <script src="/static/back-button.js"></script>
+</body>
+</html>

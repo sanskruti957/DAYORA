@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYORA | Water History</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='water_history.css') }}">
+</head>
+
+<body class="water-history-page">
+
+    <main class="water-history-container">
+
+        <div class="water-history-sticker sticker-one">💧</div>
+        <div class="water-history-sticker sticker-two">🌿</div>
+        <div class="water-history-sticker sticker-three">✨</div>
+
+        <header class="water-history-header">
+            <p class="water-history-tagline">YOUR LIFE. YOUR RHYTHM. YOUR FUTURE.</p>
+
+            <div class="water-history-icon">💧</div>
+
+            <h1>Your Water <span>Journey</span></h1>
+            <p class="water-history-description">
+                Every little sip is a step towards a healthier you.
+            </p>
+        </header>
+
+        <section class="water-history-card">
+
+            <div class="history-card-heading">
+                <div>
+                    <p class="history-eyebrow">YOUR WELLNESS JOURNAL</p>
+                    <h2>Last 7 Days</h2>
+                </div>
+                <span class="history-heading-icon">🫧</span>
+            </div>
+
+            {% if history %}
+
+                <div class="history-list">
+                    {% for day in history %}
+                        <div class="history-item">
+                            <div class="history-item-left">
+                                <span class="history-drop">💧</span>
+                                <div>
+                                    <strong>{{ day['intake_date'] }}</strong>
+                                    <small>Daily water intake</small>
+                                </div>
+                            </div>
+
+                            <span class="history-amount">
+                                {{ day['amount'] }} <small>ml</small>
+                            </span>
+                        </div>
+                    {% endfor %}
+                </div>
+
+            {% else %}
+
+                <div class="empty-history">
+                    <div class="empty-history-icon">🥤</div>
+                    <h3>Your journey starts here!</h3>
+                    <p>No water records yet. Start tracking your daily water intake and your progress will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <a href="/water" class="history-back-button">
+            <span>←</span> Back to Water Tracker
+        </a>
+
+        <p class="water-history-footer">
+            Stay hydrated. Stay happy. 🌷
+        </p>
+
+    </main>
+
+    <script src="/static/back-button.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DAYORA | Your Life Companion</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="welcome">
+
+        <p class="tagline">
+            YOUR LIFE. YOUR RHYTHM. YOUR FUTURE.
+        </p>
+
+        <h1>
+            Welcome to <span>DAYORA</span>
+        </h1>
+
+        <p class="description">
+            A little more balance.
+            <br>
+            A little more understanding.
+            <br>
+            A better version of your everyday.
+        </p>
+
+        <a href="/dashboard" class="start-button">
+            Begin your journey →
+        </a>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <script src="/static/back-button.js"></script>
+</body>
+</html>

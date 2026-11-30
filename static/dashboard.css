@@ -1,0 +1,483 @@
+
+/* =====================================
+   DAYORA DASHBOARD — SAGE & CREAM THEME
+===================================== */
+
+body.dashboard-page {
+    display: block;
+    min-height: 100vh;
+    background: #f4f5eb;
+    color: #294536;
+    font-family: "Avenir Next", "Segoe UI", sans-serif;
+    padding: 0;
+}
+
+.dashboard-page * {
+    box-sizing: border-box;
+}
+
+.dashboard {
+    width: min(1100px, 92%);
+    margin: auto;
+    padding: 28px 0 35px;
+    text-align: left;
+}
+
+.dashboard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.brand-mark {
+    color: #315d45;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.top-sticker {
+    font-size: 23px;
+}
+
+.welcome-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    min-height: 285px;
+    padding: 42px 48px;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #dce9d7, #edf0df);
+    border: 1px solid #d3e0cd;
+}
+
+.welcome-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.dashboard-page .tagline {
+    color: #63816b;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.dashboard-page h1 {
+    color: #294b38;
+    font-size: clamp(30px, 5vw, 46px);
+    margin: 18px 0 10px;
+    line-height: 1.2;
+}
+
+.dashboard-page h1 span {
+    color: #67936c;
+}
+
+.dashboard-page .description {
+    color: #637768;
+    line-height: 1.8;
+    max-width: 510px;
+    font-size: 15px;
+}
+
+.welcome-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 13px 22px;
+    background: #315d45;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.welcome-button:hover {
+    background: #477957;
+    transform: translateY(-3px);
+}
+
+.welcome-art {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    flex-shrink: 0;
+    margin: 0 30px;
+}
+
+.art-circle {
+    width: 165px;
+    height: 165px;
+    border-radius: 50%;
+    background: #f5f1dc;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 12px 30px #58765b20;
+}
+
+.plant-sticker {
+    font-size: 82px;
+}
+
+.art-sparkle {
+    position: absolute;
+    color: #9b9b58;
+    font-size: 30px;
+}
+
+.sparkle-one {
+    top: 0;
+    right: 8px;
+}
+
+.sparkle-two {
+    bottom: 0;
+    left: 0;
+}
+
+.art-flower {
+    position: absolute;
+    right: -10px;
+    bottom: 12px;
+    font-size: 42px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 42px 4px 20px;
+}
+
+.eyebrow {
+    color: #82927b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0 0 7px;
+}
+
+.section-heading h2 {
+    color: #294b38;
+    font-size: 23px;
+    margin: 0;
+}
+
+.heading-sticker {
+    font-size: 34px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+    margin-top: 20px;
+}
+
+.dash-card {
+    display: block;
+    padding: 25px;
+    min-height: 205px;
+    border-radius: 23px;
+    text-decoration: none;
+    color: #294536;
+    border: 1px solid #e1e5d8;
+    background: #fffef8;
+    box-shadow: 0 7px 22px #425d4210;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.dash-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 28px #425d4220;
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-icon {
+    width: 51px;
+    height: 51px;
+    border-radius: 17px;
+    background: #edf2e5;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+}
+
+.sticker-small {
+    font-size: 27px;
+}
+
+.dash-card h2 {
+    color: #315d45;
+    font-size: 20px;
+    margin: 17px 0 8px;
+}
+
+.dash-card h3 {
+    font-size: 30px;
+    color: #4c8059;
+    margin: 10px 0 2px;
+}
+
+.dash-card h3 small {
+    font-size: 14px;
+}
+
+.dash-card p {
+    color: #7a897a;
+    line-height: 1.65;
+    font-size: 14px;
+    margin: 8px 0 16px;
+}
+
+.card-link {
+    display: inline-block;
+    color: #5d805f;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.water-link {
+    background: #f0f6ed;
+}
+
+.food-link {
+    background: #fff8ed;
+}
+
+.exercise-link {
+    background: #f3f0e8;
+}
+
+.sleep-link {
+    background: #f0eff8;
+}
+
+.goals-link {
+    background: #fff1ed;
+}
+
+.progress-background {
+    height: 11px;
+    width: 100%;
+    background: #dce6d8;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 16px 0 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8bb58b, #477957);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.motivation-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    position: relative;
+    overflow: hidden;
+    background: #e5ecdc;
+    border: 1px solid #d6e1cf;
+    padding: 25px 30px;
+    border-radius: 23px;
+    margin-top: 28px;
+}
+
+.motivation-sticker {
+    font-size: 48px;
+}
+
+.motivation-card h2 {
+    color: #315d45;
+    font-size: 19px;
+    margin: 0 0 7px;
+}
+
+.motivation-card p:last-child {
+    color: #718272;
+    font-size: 14px;
+    margin: 0;
+}
+
+.motivation-sparkle {
+    font-size: 32px;
+    margin-left: auto;
+}
+
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 28px 0;
+}
+
+.action-button {
+    display: inline-block;
+    background: #fffef8;
+    border: 1px solid #dce4d6;
+    color: #41634a;
+    padding: 12px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.action-button:hover {
+    background: #e3eddf;
+    transform: translateY(-2px);
+}
+
+.dashboard-footer {
+    text-align: center;
+    color: #94a18e;
+    font-size: 12px;
+    padding: 15px 0;
+}
+
+@media (max-width: 650px) {
+    .dashboard {
+        width: 92%;
+        padding-top: 18px;
+    }
+
+    .welcome-banner {
+        padding: 28px 23px;
+        min-height: auto;
+    }
+
+    .welcome-art {
+        display: none;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .dash-card {
+        min-height: 180px;
+    }
+
+    .motivation-card {
+        padding: 20px;
+        gap: 12px;
+    }
+
+    .motivation-sticker {
+        font-size: 36px;
+    }
+
+    .motivation-sparkle {
+        display: none;
+    }
+}
+
+
+/* =====================================
+   NUTRITION & EXERCISE DASHBOARD DETAILS
+===================================== */
+
+.food-link,
+.exercise-link {
+    min-height: 285px;
+}
+
+.food-link h3,
+.exercise-link h3 {
+    margin-top: 14px;
+    font-size: 29px;
+    color: #4c8059;
+}
+
+.food-link h3 small,
+.exercise-link h3 small {
+    font-size: 13px;
+    font-weight: 600;
+    color: #82927b;
+}
+
+.food-link .progress-background {
+    background: #eee4d3;
+    height: 9px;
+    margin: 13px 0 15px;
+}
+
+.food-link .progress-fill {
+    background: linear-gradient(90deg, #e8b77c, #b98250);
+}
+
+.nutrition-details,
+.exercise-details {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-radius: 15px;
+    background: #ffffff85;
+}
+
+.nutrition-details p,
+.exercise-details p {
+    font-size: 13px;
+    color: #657765;
+    margin: 7px 0;
+    line-height: 1.5;
+}
+
+.food-link .card-link,
+.exercise-link .card-link {
+    margin-top: 5px;
+}
+
+.exercise-details {
+    background: #ffffff90;
+}
+
+.exercise-link .card-link {
+    color: #648064;
+}
+
+/* Keep dashboard cards consistent */
+
+.dashboard-grid .dash-card {
+    height: 100%;
+}
+
+.dashboard-grid a:focus-visible {
+    outline: 3px solid #7da77d;
+    outline-offset: 4px;
+}
+
+/* Mobile improvements */
+
+@media (max-width: 650px) {
+    .food-link,
+    .exercise-link {
+        min-height: auto;
+    }
+
+    .nutrition-details,
+    .exercise-details {
+        padding: 11px 12px;
+    }
+}
+

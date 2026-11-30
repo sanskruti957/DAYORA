@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYORA | Water Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='water.css') }}">
+</head>
+
+<body class="water-page">
+
+<div class="water-container">
+
+    <div class="water-top">
+        <a href="/dashboard" class="water-brand">🌿 DAYORA</a>
+        <span>🫧 💧 ✨</span>
+    </div>
+
+    <section class="water-welcome">
+        <div>
+            <p class="water-eyebrow">YOUR DAILY WELLNESS</p>
+            <h1>Stay <span>Hydrated.</span> 💧</h1>
+            <p class="water-description">
+                Small sips today. Better habits tomorrow.
+                Take a moment to refresh yourself.
+            </p>
+        </div>
+
+        <div class="water-art">
+            <span class="water-glass">🥛</span>
+            <span class="water-drop">💧</span>
+            <span class="water-star">✦</span>
+        </div>
+    </section>
+
+    <section class="hydration-card">
+
+        <div class="hydration-heading">
+            <div>
+                <p class="water-eyebrow">YOUR HYDRATION JOURNEY</p>
+                <h2>Today's Water Intake</h2>
+            </div>
+            <span class="hydration-icon">💦</span>
+        </div>
+
+        <div class="intake-number">
+            {{ intake }} <span>ml</span>
+        </div>
+
+        <p class="goal-label">Daily goal: 2000 ml</p>
+
+        <div class="water-progress">
+            <div class="water-progress-fill"
+                 style="width: {{ [intake / 2000 * 100, 100] | min }}%;">
+            </div>
+        </div>
+
+        <div class="progress-labels">
+            <span>0 ml</span>
+            <strong>{{ [((intake / 2000) * 100) | round | int, 100] | min }}% completed</strong>
+            <span>2000 ml</span>
+        </div>
+
+        <div class="water-message">
+            {% if intake >= 2000 %}
+                <span>🌟</span>
+                <p>Daily goal reached! Amazing work!</p>
+            {% elif intake > 0 %}
+                <span>🌱</span>
+                <p>Nice progress! Keep taking little sips.</p>
+            {% else %}
+                <span>🩵</span>
+                <p>Let's get started. Your first glass awaits!</p>
+            {% endif %}
+        </div>
+
+        <div class="water-divider"></div>
+
+        <h3 class="add-water-title">Add a little hydration</h3>
+        <p class="add-water-description">Choose how much water you drank.</p>
+
+        <div class="water-buttons">
+
+            <form action="/add-water" method="POST">
+                <input type="hidden" name="amount" value="250">
+                <button type="submit">
+                    <span>🥛</span>
+                    <strong>+ 250 ml</strong>
+                </button>
+            </form>
+
+            <form action="/add-water" method="POST">
+                <input type="hidden" name="amount" value="500">
+                <button type="submit">
+                    <span>💧</span>
+                    <strong>+ 500 ml</strong>
+                </button>
+            </form>
+
+        </div>
+
+        <form action="/reset-water" method="POST">
+            <button type="submit" class="reset-button">
+                ↻ Reset Today's Intake
+            </button>
+        </form>
+
+    </section>
+
+    <section class="water-reminder">
+        <span>🪷</span>
+        <div>
+            <h3>A gentle reminder</h3>
+            <p>Listen to your body and drink water throughout your day.</p>
+        </div>
+        <span class="reminder-sparkle">✨</span>
+    </section>
+
+    <div class="water-actions">
+        <a href="/water-history" class="water-history-button">📊 View Water History →</a>
+        <a href="/dashboard" class="water-back-button">← Back to Dashboard</a>
+    </div>
+
+    <footer class="water-footer">
+        Made with 💚 for your better days · DAYORA
+    </footer>
+
+</div>
+
+    <script src="/static/back-button.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYORA | My AI Food Library</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .library-container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .saved-food {
+            background: rgba(255,255,255,0.07);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .saved-food h3 {
+            margin-top: 0;
+        }
+
+        .saved-food details {
+            margin-top: 12px;
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+
+        .empty-library {
+            padding: 30px;
+            text-align: center;
+            background: rgba(255,255,255,0.06);
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="water-container library-container">
+
+    <p class="tagline">YOUR LIFE. YOUR RHYTHM. YOUR FUTURE.</p>
+
+    <h1>My AI Food Library 🧠</h1>
+
+    <p>Your collection of foods explored by DAYORA AI.</p>
+
+    <h2>{{ foods|length }} Saved Foods</h2>
+
+    {% if foods %}
+
+        {% for food in foods %}
+
+            <div class="saved-food">
+
+                <h3>🍽️ {{ food["food_name"]|title }}</h3>
+
+                <p>
+                    <small>Saved: {{ food["created_at"] }}</small>
+                </p>
+
+                <details>
+                    <summary>View food information</summary>
+                    <p>{{ food["ai_answer"] }}</p>
+                </details>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-library">
+            <h2>Your library is waiting! 🌱</h2>
+            <p>Search a new food or scan a dish to start building your collection.</p>
+        </div>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/food" class="start-button">
+        ← Back to Food Explorer
+    </a>
+
+</div>
+
+    <script src="/static/back-button.js"></script>
+</body>
+</html>
